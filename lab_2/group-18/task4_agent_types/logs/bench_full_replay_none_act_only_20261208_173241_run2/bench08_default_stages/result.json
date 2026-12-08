@@ -1,0 +1,24 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": "The bug was fixed by changing the reference from 'pipeline.default_stage' to 'pipeline.default_stages' in the Pipeline class. All project checks passed after the fix.",
+  "wall_clock_s": 41.69,
+  "peak_context_tokens": 5465,
+  "prompt_tokens": 36389,
+  "completion_tokens": 655,
+  "cached_prompt_tokens": 29952,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.36s\n"
+  },
+  "success": true
+}

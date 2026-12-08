@@ -1,0 +1,36 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Updated `src/lumen/util/text.py` so `to_str(None)` returns an empty string instead of `'None'`, while other values continue to use `str()`. All project checks pass: 90 tests passed, 2 deselected, and lint reported 0 problems.",
+  "wall_clock_s": 61.58,
+  "peak_context_tokens": 4648,
+  "prompt_tokens": 21590,
+  "completion_tokens": 620,
+  "cached_prompt_tokens": 16369,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 7,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.43s\n"
+  },
+  "success": true
+}

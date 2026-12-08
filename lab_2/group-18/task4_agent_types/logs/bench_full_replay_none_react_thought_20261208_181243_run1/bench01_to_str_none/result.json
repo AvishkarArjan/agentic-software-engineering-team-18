@@ -1,0 +1,24 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Updated `src/lumen/util/text.py` so `to_str(None)` returns an empty string while other values are stringified normally. This fixes the affected text transforms through their shared helper.\n\nVerification: `bash run_checks.sh` passed (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 62.0,
+  "peak_context_tokens": 5521,
+  "prompt_tokens": 22173,
+  "completion_tokens": 816,
+  "cached_prompt_tokens": 16048,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.51s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,36 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents` in `src/lumen/util/money.py` to treat the rightmost comma or period as the decimal separator and remove preceding thousands separators. This resolves `1.234,56 EUR` being read as roughly one euro. `bash run_checks.sh` passes: 90 passed, 2 deselected, lint clean.",
+  "wall_clock_s": 28.46,
+  "peak_context_tokens": 5347,
+  "prompt_tokens": 27655,
+  "completion_tokens": 1602,
+  "cached_prompt_tokens": 21688,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 1,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 8,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.38s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,24 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the validation failure by changing the search for 'pyproject.toml' to 'project.toml' in src/lumen/core/config.py. All tests now pass.",
+  "wall_clock_s": 34.98,
+  "peak_context_tokens": 4094,
+  "prompt_tokens": 16252,
+  "completion_tokens": 353,
+  "cached_prompt_tokens": 11520,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.40s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,36 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `parse_loose` to construct dates with the parsed month followed by the parsed day, resolving the German `DD.MM.YYYY` day/month swap. Project checks pass: 90 tests passed (2 deselected) and lint reported no problems.",
+  "wall_clock_s": 80.49,
+  "peak_context_tokens": 3580,
+  "prompt_tokens": 17464,
+  "completion_tokens": 517,
+  "cached_prompt_tokens": 13326,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 7,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.45s\n"
+  },
+  "success": true
+}

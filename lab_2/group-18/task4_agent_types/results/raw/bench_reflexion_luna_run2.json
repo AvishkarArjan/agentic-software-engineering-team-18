@@ -1,0 +1,490 @@
+{
+  "config": {
+    "suite": "bench",
+    "policy": "full_replay",
+    "policy_options": "{}",
+    "memory": "none",
+    "memory_options": "{}",
+    "loop": "reflexion",
+    "loop_options": "{\"attempts\": 3}",
+    "model": null,
+    "runs": 1,
+    "limit": null,
+    "tasks": null,
+    "max_steps": 30,
+    "max_prompt_tokens": 400000,
+    "context_limit": null,
+    "cache_mode": "off",
+    "cache_salt": "982210b2|run2|run1",
+    "out": "task4_agent_types/results/raw/bench_reflexion_luna_run2.json",
+    "run_dir": "/home/avishkar/Documents/germany/uni-paderborn/sem-3/courses/agentic_soft_engg/agentic-software-engineering-team-18/lab_2/group-18/runs",
+    "extra_modules": "task4_agent_types/loops.py"
+  },
+  "summary": {
+    "label": "bench_full_replay_none_reflexion",
+    "tasks": 10,
+    "runs": 1,
+    "rows": 10,
+    "finished": true,
+    "success_rate": 0.9,
+    "total_prompt_tokens": 447212,
+    "total_completion_tokens": 20615,
+    "mean_steps": 11.1,
+    "wall_clock_s": 715.6,
+    "calls": 114,
+    "cache_hits": 0
+  },
+  "rows": [
+    {
+      "task_id": "bench01_to_str_none",
+      "steps": 8,
+      "stop_reason": "submitted",
+      "submitted": "Updated `src/lumen/util/text.py` so `to_str(None)` returns an empty string, while other values are still converted with `str()`. This fixes the text transforms\u2019 handling of empty fields. Verification: `./run_checks.sh` passed (90 passed, 2 deselected; lint clean).",
+      "wall_clock_s": 23.82,
+      "peak_context_tokens": 4365,
+      "prompt_tokens": 24277,
+      "completion_tokens": 664,
+      "cached_prompt_tokens": 19349,
+      "calls": 8,
+      "cache_hits": 0,
+      "tool_calls": 8,
+      "tool_errors": 0,
+      "policy_stats": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "steps": 8,
+            "stop_reason": "submitted",
+            "checks_exit_code": 0,
+            "grounded_ok": true
+          }
+        ],
+        "require_thought": true,
+        "per_attempt_steps": 10
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.42s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "reflexion",
+      "model": "default",
+      "order": 1
+    },
+    {
+      "task_id": "bench02_validation_index",
+      "steps": 10,
+      "stop_reason": "submitted",
+      "submitted": "Updated `validate_all` in `src/lumen/validation/rules.py` so missing-field errors use the same zero-based record index as empty-record errors. Verified with `./run_checks.sh`: 90 passed, 2 deselected, and lint passed.",
+      "wall_clock_s": 30.61,
+      "peak_context_tokens": 5277,
+      "prompt_tokens": 35963,
+      "completion_tokens": 1155,
+      "cached_prompt_tokens": 30001,
+      "calls": 10,
+      "cache_hits": 0,
+      "tool_calls": 13,
+      "tool_errors": 0,
+      "policy_stats": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "steps": 10,
+            "stop_reason": "submitted",
+            "checks_exit_code": 0,
+            "grounded_ok": true
+          }
+        ],
+        "require_thought": true,
+        "per_attempt_steps": 10
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.41s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "reflexion",
+      "model": "default",
+      "order": 2
+    },
+    {
+      "task_id": "bench03_negative_amounts",
+      "steps": 17,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `src/lumen/util/money.py`: `to_cents()` now applies the negative sign to the entire parsed amount, so refunds such as `-12,50` become `-1250` cents. `format_cents()` now formats the absolute cent magnitude and adds the sign separately, so negative amounts no longer use floor-division rounding (for example, `-1250` formats as `-12,50`).\n\nValidation: `./run_checks.sh` passed \u2014 90 passed, 2 deselected, and lint reported 0 problems.",
+      "wall_clock_s": 79.14,
+      "peak_context_tokens": 6143,
+      "prompt_tokens": 64699,
+      "completion_tokens": 5401,
+      "cached_prompt_tokens": 52189,
+      "calls": 18,
+      "cache_hits": 0,
+      "tool_calls": 22,
+      "tool_errors": 2,
+      "policy_stats": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "steps": 10,
+            "stop_reason": "max_steps",
+            "checks_exit_code": 0,
+            "grounded_ok": false
+          },
+          {
+            "attempt": 2,
+            "steps": 7,
+            "stop_reason": "submitted",
+            "checks_exit_code": 0,
+            "grounded_ok": true
+          }
+        ],
+        "require_thought": true,
+        "per_attempt_steps": 10
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.42s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "reflexion",
+      "model": "default",
+      "order": 3
+    },
+    {
+      "task_id": "bench04_thousands_sep",
+      "steps": 8,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `to_cents` in `src/lumen/util/money.py` to treat the rightmost comma or period as the decimal separator and remove preceding thousands separators. This resolves `1.234,56 EUR` being read as roughly one euro. `bash run_checks.sh` passes: 90 passed, 2 deselected, lint clean.",
+      "wall_clock_s": 28.46,
+      "peak_context_tokens": 5347,
+      "prompt_tokens": 27655,
+      "completion_tokens": 1602,
+      "cached_prompt_tokens": 21688,
+      "calls": 8,
+      "cache_hits": 0,
+      "tool_calls": 10,
+      "tool_errors": 1,
+      "policy_stats": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "steps": 8,
+            "stop_reason": "submitted",
+            "checks_exit_code": 0,
+            "grounded_ok": true
+          }
+        ],
+        "require_thought": true,
+        "per_attempt_steps": 10
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.38s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "reflexion",
+      "model": "default",
+      "order": 4
+    },
+    {
+      "task_id": "bench05_shared_errors",
+      "steps": 9,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `Pipeline.errors` being a class-level mutable list shared by every pipeline. Each `Pipeline` now initializes its own error list in `__init__`, preventing errors from one run from appearing in another pipeline\u2019s `.errors`.\n\nVerification: `./run_checks.sh` passed (90 passed, 2 deselected; lint clean).",
+      "wall_clock_s": 32.1,
+      "peak_context_tokens": 5712,
+      "prompt_tokens": 31555,
+      "completion_tokens": 1071,
+      "cached_prompt_tokens": 25285,
+      "calls": 9,
+      "cache_hits": 0,
+      "tool_calls": 9,
+      "tool_errors": 0,
+      "policy_stats": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "steps": 9,
+            "stop_reason": "submitted",
+            "checks_exit_code": 0,
+            "grounded_ok": true
+          }
+        ],
+        "require_thought": true,
+        "per_attempt_steps": 10
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.42s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "reflexion",
+      "model": "default",
+      "order": 5
+    },
+    {
+      "task_id": "bench06_csv_delimiter",
+      "steps": 8,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `CsvSource` so an explicitly provided delimiter is used, with the project configuration still serving as the fallback when no delimiter is supplied. Verified with `./run_checks.sh`: 90 passed, 2 deselected; lint passed.",
+      "wall_clock_s": 46.68,
+      "peak_context_tokens": 4707,
+      "prompt_tokens": 25494,
+      "completion_tokens": 596,
+      "cached_prompt_tokens": 20209,
+      "calls": 8,
+      "cache_hits": 0,
+      "tool_calls": 8,
+      "tool_errors": 0,
+      "policy_stats": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "steps": 8,
+            "stop_reason": "submitted",
+            "checks_exit_code": 0,
+            "grounded_ok": true
+          }
+        ],
+        "require_thought": true,
+        "per_attempt_steps": 10
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.44s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "reflexion",
+      "model": "default",
+      "order": 6
+    },
+    {
+      "task_id": "bench07_parse_loose",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `parse_loose` in `src/lumen/util/dates.py` to pass the parsed month and day in the correct order for `DD.MM.YYYY` dates. Verified with `bash run_checks.sh` (90 passed; lint clean).",
+      "wall_clock_s": 61.38,
+      "peak_context_tokens": 4689,
+      "prompt_tokens": 20862,
+      "completion_tokens": 692,
+      "cached_prompt_tokens": 15596,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 9,
+      "tool_errors": 0,
+      "policy_stats": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "steps": 7,
+            "stop_reason": "submitted",
+            "checks_exit_code": 0,
+            "grounded_ok": true
+          }
+        ],
+        "require_thought": true,
+        "per_attempt_steps": 10
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.45s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "reflexion",
+      "model": "default",
+      "order": 7
+    },
+    {
+      "task_id": "bench08_default_stages",
+      "steps": 30,
+      "stop_reason": "max_steps",
+      "submitted": null,
+      "wall_clock_s": 247.42,
+      "peak_context_tokens": 8990,
+      "prompt_tokens": 157198,
+      "completion_tokens": 7704,
+      "cached_prompt_tokens": 132277,
+      "calls": 32,
+      "cache_hits": 0,
+      "tool_calls": 50,
+      "tool_errors": 5,
+      "policy_stats": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "steps": 10,
+            "stop_reason": "max_steps",
+            "checks_exit_code": 0,
+            "grounded_ok": false
+          },
+          {
+            "attempt": 2,
+            "steps": 10,
+            "stop_reason": "max_steps",
+            "checks_exit_code": 0,
+            "grounded_ok": false
+          },
+          {
+            "attempt": 3,
+            "steps": 10,
+            "stop_reason": "max_steps",
+            "checks_exit_code": 0,
+            "grounded_ok": false
+          }
+        ],
+        "require_thought": true,
+        "per_attempt_steps": 10
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "hidden_ok": false,
+        "project_tests_ok": true,
+        "detail": "st_default_stages_are_used():\n        pipeline = Pipeline()\n>       assert [stage.registry_name for stage in pipeline.stages] == [\"scale_value\", \"clip_min_score\"]\nE       AssertionError: assert [] == ['scale_value...ip_min_score']\nE         \nE         Right contains 2 more items, first extra item: 'scale_value'\nE         Use -v to get more diff\n\ntests/hidden/test_bench08_default_stages.py:7: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench08_default_stages.py::test_default_stages_are_used\n1 failed, 1 passed in 0.14s\n"
+      },
+      "success": false,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "reflexion",
+      "model": "default",
+      "order": 8
+    },
+    {
+      "task_id": "bench09_project_root",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `project_root()` in `src/lumen/core/config.py` to detect the repository by its actual `project.toml` file instead of `pyproject.toml`. This resolves config loading failures in validation and other callers. Verified with `./run_checks.sh`: 90 passed, 2 deselected, and lint passed.",
+      "wall_clock_s": 65.91,
+      "peak_context_tokens": 7697,
+      "prompt_tokens": 33926,
+      "completion_tokens": 1009,
+      "cached_prompt_tokens": 25583,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 13,
+      "tool_errors": 0,
+      "policy_stats": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "steps": 7,
+            "stop_reason": "submitted",
+            "checks_exit_code": 0,
+            "grounded_ok": true
+          }
+        ],
+        "require_thought": true,
+        "per_attempt_steps": 10
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.46s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "reflexion",
+      "model": "default",
+      "order": 9
+    },
+    {
+      "task_id": "bench10_deprecated_decorator",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `deprecated` to return the wrapped function\u2019s result instead of discarding it. Project checks pass: 90 tests passed, 2 deselected, and lint reported 0 problems.",
+      "wall_clock_s": 83.12,
+      "peak_context_tokens": 5244,
+      "prompt_tokens": 25583,
+      "completion_tokens": 721,
+      "cached_prompt_tokens": 19742,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 10,
+      "tool_errors": 0,
+      "policy_stats": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "steps": 7,
+            "stop_reason": "submitted",
+            "checks_exit_code": 0,
+            "grounded_ok": true
+          }
+        ],
+        "require_thought": true,
+        "per_attempt_steps": 10
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.48s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "reflexion",
+      "model": "default",
+      "order": 10
+    }
+  ]
+}

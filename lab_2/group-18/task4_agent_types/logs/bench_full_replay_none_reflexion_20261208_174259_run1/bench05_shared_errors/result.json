@@ -1,0 +1,50 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 155.04,
+  "peak_context_tokens": 7406,
+  "prompt_tokens": 114430,
+  "completion_tokens": 3261,
+  "cached_prompt_tokens": 94848,
+  "calls": 32,
+  "cache_hits": 0,
+  "tool_calls": 30,
+  "tool_errors": 5,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "checks_exit_code": 2,
+        "grounded_ok": false
+      },
+      {
+        "attempt": 2,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "checks_exit_code": 2,
+        "grounded_ok": false
+      },
+      {
+        "attempt": 3,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "checks_exit_code": 2,
+        "grounded_ok": false
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "rrors.py:1: in <module>\n    from lumen.core.errors import LumenError\nsrc/lumen/__init__.py:3: in <module>\n    from lumen.core.pipeline import Pipeline\nsrc/lumen/core/pipeline.py:10: in <module>\n    class Pipeline:\nsrc/lumen/core/pipeline.py:13: in Pipeline\n    self.errors: list[str] = []\n    ^^^^\nE   NameError: name 'self' is not defined\n=========================== short test summary info ============================\nERROR tests/hidden/test_bench05_shared_errors.py - NameError: name 'self' is ...\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.20s\n"
+  },
+  "success": false
+}

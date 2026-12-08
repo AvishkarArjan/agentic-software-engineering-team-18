@@ -1,0 +1,14 @@
+# secrets
+.env
+
+# environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.llm_cache/
+
+# created by the runner at the folder root (the submitted logs/results live in
+# task4_agent_types/ and must be committed — without them the numbers are not measured)
+/runs/
+/results/
+/logs/

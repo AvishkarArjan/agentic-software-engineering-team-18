@@ -1,0 +1,36 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Updated `src/lumen/util/money.py` so negative amounts apply their sign to both euros and cents, and formatting uses the absolute cent magnitude with a leading minus sign. This fixes refund totals and printed refund values. Verification: `./run_checks.sh` passed (90 tests, lint clean).",
+  "wall_clock_s": 63.89,
+  "peak_context_tokens": 5031,
+  "prompt_tokens": 30035,
+  "completion_tokens": 1707,
+  "cached_prompt_tokens": 24388,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 9,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.41s\n"
+  },
+  "success": true
+}

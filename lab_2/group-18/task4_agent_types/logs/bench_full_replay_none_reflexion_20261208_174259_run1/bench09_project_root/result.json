@@ -1,0 +1,36 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "The line in src/lumen/core/config.py that referenced 'pyproject.toml' was updated to 'project.toml'. This resolved the 'ConfigError' related to the project.toml file, and all tests now pass successfully.",
+  "wall_clock_s": 36.09,
+  "peak_context_tokens": 4193,
+  "prompt_tokens": 16554,
+  "completion_tokens": 429,
+  "cached_prompt_tokens": 11776,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 7,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.42s\n"
+  },
+  "success": true
+}

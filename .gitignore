@@ -22,3 +22,7 @@ venv/
 
 # Task 4: throwaway git workspace (regenerate with reset_workspace.py)
 lab_1/**/task4_tools/workspace/
+
+# lab submission zips (uploaded to PANDA, not stored in git)
+lab_1/*.zip
+lab_2/*.zip

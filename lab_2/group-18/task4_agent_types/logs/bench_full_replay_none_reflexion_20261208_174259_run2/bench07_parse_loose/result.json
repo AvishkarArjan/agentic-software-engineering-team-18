@@ -1,0 +1,36 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": "Fixed date parsing in the German format by correcting the order of day and month in src/lumen/util/dates.py.",
+  "wall_clock_s": 18.09,
+  "peak_context_tokens": 3651,
+  "prompt_tokens": 10274,
+  "completion_tokens": 284,
+  "cached_prompt_tokens": 6144,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 5,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.38s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,50 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 157.58,
+  "peak_context_tokens": 5969,
+  "prompt_tokens": 90286,
+  "completion_tokens": 3345,
+  "cached_prompt_tokens": 75264,
+  "calls": 32,
+  "cache_hits": 0,
+  "tool_calls": 30,
+  "tool_errors": 3,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "checks_exit_code": 2,
+        "grounded_ok": false
+      },
+      {
+        "attempt": 2,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "checks_exit_code": 1,
+        "grounded_ok": false
+      },
+      {
+        "attempt": 3,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "checks_exit_code": 2,
+        "grounded_ok": false
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": " File \"/home/avishkar/Documents/germany/uni-paderborn/sem-3/courses/agentic_soft_engg/agentic-software-engineering-team-18/lab_2/group-18/runs/bench_full_replay_none_reflexion_20261208_174259_run2/workspace_bench05_shared_errors/src/lumen/core/pipeline.py\", line 33\nE       self.errors = []\nE   IndentationError: expected an indented block after 'if' statement on line 32\n=========================== short test summary info ============================\nERROR tests/hidden/test_bench05_shared_errors.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.27s\n"
+  },
+  "success": false
+}

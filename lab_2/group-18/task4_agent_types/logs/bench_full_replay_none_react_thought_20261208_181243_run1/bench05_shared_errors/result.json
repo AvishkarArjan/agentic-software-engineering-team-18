@@ -1,0 +1,24 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Moved `errors` initialization from the `Pipeline` class to `__init__`, ensuring each pipeline keeps its own errors. Verified with `./run_checks.sh`: 90 passed, 2 deselected, and lint passed.",
+  "wall_clock_s": 99.54,
+  "peak_context_tokens": 6169,
+  "prompt_tokens": 29239,
+  "completion_tokens": 827,
+  "cached_prompt_tokens": 22504,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.42s\n"
+  },
+  "success": true
+}

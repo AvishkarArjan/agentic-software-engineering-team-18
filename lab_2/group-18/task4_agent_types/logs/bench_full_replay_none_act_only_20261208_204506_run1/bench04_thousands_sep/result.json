@@ -1,0 +1,24 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents()` in `src/lumen/util/money.py` to identify the last comma or period as the decimal separator, then remove earlier separators as thousands marks. This correctly parses `1.234,56 EUR` as 123456 cents while preserving small amount parsing.\n\nVerification: `./run_checks.sh` passed (90 tests; lint clean).",
+  "wall_clock_s": 13.61,
+  "peak_context_tokens": 4355,
+  "prompt_tokens": 17496,
+  "completion_tokens": 794,
+  "cached_prompt_tokens": 12546,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.47s\n"
+  },
+  "success": true
+}

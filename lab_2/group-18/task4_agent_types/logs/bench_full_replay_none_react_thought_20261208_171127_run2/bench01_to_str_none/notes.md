@@ -1,0 +1,1 @@
+The function 'to_str' converts any value to a string and is supposed to return an empty string for None values. However, the function is currently returning the string representation of None, which is 'None'.
