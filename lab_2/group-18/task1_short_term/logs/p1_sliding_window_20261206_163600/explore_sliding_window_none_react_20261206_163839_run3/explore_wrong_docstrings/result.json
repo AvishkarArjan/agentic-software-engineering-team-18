@@ -1,0 +1,66 @@
+{
+  "task_id": "explore_wrong_docstrings",
+  "steps": 8,
+  "stop_reason": "context_limit",
+  "submitted": null,
+  "wall_clock_s": 15.87,
+  "peak_context_tokens": 8824,
+  "prompt_tokens": 30939,
+  "completion_tokens": 1026,
+  "cached_prompt_tokens": 23429,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "sliding_window",
+    "keep_last": 6,
+    "drop_reporting_scope": "logged per prepare call; cumulative totals in these stats",
+    "prepare_calls": 8,
+    "total_dropped_messages_across_calls": 2,
+    "unique_dropped_steps": [
+      1
+    ],
+    "last_call_dropped_steps": [
+      1
+    ],
+    "last_call_dropped_messages": [
+      {
+        "index": 2,
+        "step": 1,
+        "role": "assistant",
+        "kind": "assistant",
+        "tool_call_id": null,
+        "tool_call_ids": [
+          "call_58b166443c184338a79fbc3ebbd85750"
+        ]
+      },
+      {
+        "index": 3,
+        "step": 1,
+        "role": "tool",
+        "kind": "observation",
+        "tool_call_id": "call_58b166443c184338a79fbc3ebbd85750",
+        "tool_call_ids": []
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "expected_count": 5,
+    "submitted_count": 0,
+    "missing": [
+      "src/lumen/transforms/clip_min_amount.py",
+      "src/lumen/transforms/default_fill_weight.py",
+      "src/lumen/transforms/round_to_count.py",
+      "src/lumen/transforms/to_text_amount.py",
+      "src/lumen/transforms/to_text_count.py"
+    ],
+    "extra": []
+  },
+  "success": false
+}

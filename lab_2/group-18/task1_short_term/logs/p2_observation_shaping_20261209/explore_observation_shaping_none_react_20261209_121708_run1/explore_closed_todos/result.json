@@ -1,0 +1,67 @@
+{
+  "task_id": "explore_closed_todos",
+  "steps": 4,
+  "stop_reason": "submitted",
+  "submitted": [
+    "ISSUE-101",
+    "ISSUE-103",
+    "ISSUE-105",
+    "ISSUE-107",
+    "ISSUE-110"
+  ],
+  "wall_clock_s": 7.78,
+  "peak_context_tokens": 2196,
+  "prompt_tokens": 5041,
+  "completion_tokens": 179,
+  "cached_prompt_tokens": 2561,
+  "calls": 4,
+  "cache_hits": 0,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "observation_shaping",
+    "caps": {
+      "search_max_matches": 40,
+      "search_match_max_chars": 160,
+      "list_files_max_paths": 40,
+      "read_file_max_chars": 1200,
+      "run_command_max_chars": 2000
+    },
+    "prepare_calls": 4,
+    "last_prepare_call": {
+      "observations_seen": 3,
+      "original_observation_characters": 6983,
+      "original_observation_tokens": 1902,
+      "truncated_paths": 90,
+      "observations_shaped": 1,
+      "shaped_observation_characters": 3778,
+      "shaped_observation_tokens": 1099,
+      "characters_saved": 3205,
+      "tokens_saved": 803
+    },
+    "cumulative_scope": "sum_across_prepare_calls_not_unique_observations",
+    "cumulative_totals_across_prepare_calls": {
+      "original_observation_characters": 17554,
+      "shaped_observation_characters": 7939,
+      "characters_saved": 9615,
+      "original_observation_tokens": 4709,
+      "shaped_observation_tokens": 2300,
+      "tokens_saved": 2409,
+      "observations_seen": 6,
+      "truncated_paths": 270,
+      "observations_shaped": 3
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 5,
+    "submitted_count": 5,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}

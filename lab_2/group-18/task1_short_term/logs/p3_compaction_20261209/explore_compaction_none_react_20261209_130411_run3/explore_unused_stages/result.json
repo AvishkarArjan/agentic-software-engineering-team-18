@@ -1,0 +1,104 @@
+{
+  "task_id": "explore_unused_stages",
+  "steps": 14,
+  "stop_reason": "submitted",
+  "submitted": [
+    "clip_min_amount",
+    "default_alt_count",
+    "default_fill_weight",
+    "filter_eq_score",
+    "filter_eq_weight",
+    "filter_gt_score",
+    "offset_weight",
+    "scale_price",
+    "scale_alt_weight",
+    "to_text_count"
+  ],
+  "wall_clock_s": 65.59,
+  "peak_context_tokens": 7558,
+  "prompt_tokens": 86306,
+  "completion_tokens": 5047,
+  "cached_prompt_tokens": 33419,
+  "calls": 18,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "compaction",
+    "token_threshold": 5500,
+    "keep_recent_steps": 2,
+    "summary_max_tokens": 1000,
+    "prepare_calls": 14,
+    "compaction_attempts": 4,
+    "compaction_successes": 3,
+    "compaction_failures": 1,
+    "scratchpad_write_attempts": 3,
+    "scratchpad_write_successes": 3,
+    "scratchpad_read_attempts": 3,
+    "scratchpad_read_successes": 3,
+    "total_removed_messages": 18,
+    "total_removed_steps_across_successes": 8,
+    "unique_removed_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "last_compaction": {
+      "type": "policy_compaction",
+      "policy": "compaction",
+      "prepare_step": 11,
+      "success": true,
+      "context_tokens_before": 6202,
+      "context_tokens_after": 2739,
+      "summary_tokens": 309,
+      "removed_message_count": 5,
+      "removed_step_count": 2,
+      "removed_steps": [
+        7,
+        8
+      ],
+      "retained_step_count": 2,
+      "retained_steps": [
+        9,
+        10
+      ],
+      "scratchpad_write_success": true,
+      "scratchpad_read_success": true,
+      "failure_reason": "",
+      "source_history_tokens": 13311,
+      "token_threshold": 5500,
+      "reporting_scope": "this_compaction_attempt_only",
+      "planned_removed_steps": [
+        7,
+        8
+      ],
+      "planned_removed_step_count": 2,
+      "planned_retained_steps": [
+        9,
+        10
+      ],
+      "planned_retained_step_count": 2,
+      "planned_removed_message_count": 5
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 1.0,
+    "recall": 0.833,
+    "f1": 0.909,
+    "expected_count": 12,
+    "submitted_count": 10,
+    "missing": [
+      "round_to_value",
+      "tag_amount"
+    ],
+    "extra": []
+  },
+  "success": false
+}

@@ -1,0 +1,71 @@
+{
+  "task_id": "explore_dead_config",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": [
+    "io.null_marker",
+    "legacy.coerce_enabled",
+    "reporting.format",
+    "reporting.destination",
+    "telemetry.endpoint"
+  ],
+  "wall_clock_s": 18.77,
+  "peak_context_tokens": 4578,
+  "prompt_tokens": 25361,
+  "completion_tokens": 777,
+  "cached_prompt_tokens": 19634,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "observation_shaping",
+    "caps": {
+      "search_max_matches": 40,
+      "search_match_max_chars": 160,
+      "list_files_max_paths": 40,
+      "read_file_max_chars": 1200,
+      "run_command_max_chars": 2000
+    },
+    "prepare_calls": 10,
+    "last_prepare_call": {
+      "observations_seen": 9,
+      "original_observation_characters": 13289,
+      "original_observation_tokens": 3789,
+      "shaped_observation_characters": 11622,
+      "shaped_observation_tokens": 3335,
+      "truncated_paths": 41,
+      "observations_shaped": 3,
+      "truncated_content_sections": 1,
+      "truncated_content_characters": 555,
+      "characters_saved": 1667,
+      "tokens_saved": 454
+    },
+    "cumulative_scope": "sum_across_prepare_calls_not_unique_observations",
+    "cumulative_totals_across_prepare_calls": {
+      "original_observation_characters": 66856,
+      "shaped_observation_characters": 57921,
+      "characters_saved": 8935,
+      "original_observation_tokens": 19437,
+      "shaped_observation_tokens": 16975,
+      "tokens_saved": 2462,
+      "observations_seen": 45,
+      "truncated_paths": 233,
+      "observations_shaped": 11,
+      "truncated_content_sections": 3,
+      "truncated_content_characters": 1665
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 5,
+    "submitted_count": 5,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}

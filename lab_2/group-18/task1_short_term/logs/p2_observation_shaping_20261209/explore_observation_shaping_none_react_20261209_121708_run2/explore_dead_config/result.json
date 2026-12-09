@@ -1,0 +1,73 @@
+{
+  "task_id": "explore_dead_config",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": [
+    "io.null_marker",
+    "legacy.coerce_enabled",
+    "reporting.format",
+    "reporting.destination",
+    "telemetry.endpoint"
+  ],
+  "wall_clock_s": 17.46,
+  "peak_context_tokens": 6717,
+  "prompt_tokens": 20829,
+  "completion_tokens": 891,
+  "cached_prompt_tokens": 13673,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "observation_shaping",
+    "caps": {
+      "search_max_matches": 40,
+      "search_match_max_chars": 160,
+      "list_files_max_paths": 40,
+      "read_file_max_chars": 1200,
+      "run_command_max_chars": 2000
+    },
+    "prepare_calls": 6,
+    "last_prepare_call": {
+      "observations_seen": 11,
+      "original_observation_characters": 29022,
+      "original_observation_tokens": 8036,
+      "truncated_paths": 131,
+      "observations_shaped": 6,
+      "shaped_observation_characters": 18982,
+      "shaped_observation_tokens": 5454,
+      "truncated_matches": 62,
+      "truncated_content_sections": 1,
+      "truncated_content_characters": 555,
+      "characters_saved": 10040,
+      "tokens_saved": 2582
+    },
+    "cumulative_scope": "sum_across_prepare_calls_not_unique_observations",
+    "cumulative_totals_across_prepare_calls": {
+      "original_observation_characters": 95547,
+      "shaped_observation_characters": 55304,
+      "characters_saved": 40243,
+      "original_observation_tokens": 26187,
+      "shaped_observation_tokens": 15882,
+      "tokens_saved": 10305,
+      "observations_seen": 33,
+      "truncated_paths": 614,
+      "observations_shaped": 20,
+      "truncated_matches": 218,
+      "truncated_content_sections": 2,
+      "truncated_content_characters": 1110
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 5,
+    "submitted_count": 5,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}

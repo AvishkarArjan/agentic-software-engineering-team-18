@@ -1,0 +1,49 @@
+{
+  "task_id": "explore_wrong_docstrings",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": [
+    "src/lumen/transforms/clip_min_amount.py",
+    "src/lumen/transforms/default_fill_weight.py",
+    "src/lumen/transforms/round_to_count.py",
+    "src/lumen/transforms/to_text_amount.py",
+    "src/lumen/transforms/to_text_count.py"
+  ],
+  "wall_clock_s": 11.66,
+  "peak_context_tokens": 7145,
+  "prompt_tokens": 17277,
+  "completion_tokens": 655,
+  "cached_prompt_tokens": 9789,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "compaction",
+    "token_threshold": 7500,
+    "keep_recent_steps": 2,
+    "summary_max_tokens": 1000,
+    "context_limit": 8000,
+    "summary_completion_reserve_tokens": 1000,
+    "summary_safety_margin_tokens": 500,
+    "summary_input_budget_tokens": 6500,
+    "tool_schema_allowance_tokens": 900,
+    "prepare_calls": 5,
+    "compaction_attempts": 0,
+    "compaction_successes": 0,
+    "compaction_failures": 0,
+    "last_compaction": {}
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 5,
+    "submitted_count": 5,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}

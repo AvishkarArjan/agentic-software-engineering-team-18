@@ -1,0 +1,73 @@
+{
+  "task_id": "explore_deprecated_api",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": [
+    "lumen.core.stage.Stage.run_all:3.0",
+    "lumen.util.dates.parse_loose:4.0",
+    "lumen.util.legacy.coerce:3.0",
+    "lumen.util.legacy.old_parse_date:3.0",
+    "lumen.util.legacy.flatten_record:2.5",
+    "lumen.util.money.to_cents_float:4.0",
+    "lumen.util.text.squeeze:2.5"
+  ],
+  "wall_clock_s": 11.44,
+  "peak_context_tokens": 4397,
+  "prompt_tokens": 18312,
+  "completion_tokens": 405,
+  "cached_prompt_tokens": 13478,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 11,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "observation_shaping",
+    "caps": {
+      "search_max_matches": 40,
+      "search_match_max_chars": 160,
+      "list_files_max_paths": 40,
+      "read_file_max_chars": 1200,
+      "run_command_max_chars": 2000
+    },
+    "prepare_calls": 7,
+    "last_prepare_call": {
+      "observations_seen": 10,
+      "original_observation_characters": 12931,
+      "original_observation_tokens": 4008,
+      "truncated_paths": 90,
+      "observations_shaped": 3,
+      "shaped_observation_characters": 9621,
+      "shaped_observation_tokens": 3168,
+      "truncated_content_sections": 2,
+      "truncated_content_characters": 431,
+      "characters_saved": 3310,
+      "tokens_saved": 840
+    },
+    "cumulative_scope": "sum_across_prepare_calls_not_unique_observations",
+    "cumulative_totals_across_prepare_calls": {
+      "original_observation_characters": 58166,
+      "shaped_observation_characters": 38516,
+      "characters_saved": 19650,
+      "original_observation_tokens": 17518,
+      "shaped_observation_tokens": 12552,
+      "tokens_saved": 4966,
+      "observations_seen": 37,
+      "truncated_paths": 540,
+      "observations_shaped": 14,
+      "truncated_content_sections": 8,
+      "truncated_content_characters": 1724
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 7,
+    "submitted_count": 7,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}

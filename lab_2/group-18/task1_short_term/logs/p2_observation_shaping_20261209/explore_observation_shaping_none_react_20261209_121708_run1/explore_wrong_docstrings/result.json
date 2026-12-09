@@ -1,0 +1,69 @@
+{
+  "task_id": "explore_wrong_docstrings",
+  "steps": 11,
+  "stop_reason": "context_limit",
+  "submitted": null,
+  "wall_clock_s": 21.79,
+  "peak_context_tokens": 8532,
+  "prompt_tokens": 35411,
+  "completion_tokens": 1131,
+  "cached_prompt_tokens": 26934,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 2,
+  "policy_stats": {
+    "policy": "observation_shaping",
+    "caps": {
+      "search_max_matches": 40,
+      "search_match_max_chars": 160,
+      "list_files_max_paths": 40,
+      "read_file_max_chars": 1200,
+      "run_command_max_chars": 2000
+    },
+    "prepare_calls": 11,
+    "last_prepare_call": {
+      "observations_seen": 14,
+      "original_observation_characters": 29367,
+      "original_observation_tokens": 8387,
+      "truncated_paths": 44,
+      "observations_shaped": 5,
+      "shaped_observation_characters": 23906,
+      "shaped_observation_tokens": 6923,
+      "truncated_matches": 46,
+      "characters_saved": 5461,
+      "tokens_saved": 1464
+    },
+    "cumulative_scope": "sum_across_prepare_calls_not_unique_observations",
+    "cumulative_totals_across_prepare_calls": {
+      "original_observation_characters": 155992,
+      "shaped_observation_characters": 111803,
+      "characters_saved": 44189,
+      "original_observation_tokens": 44360,
+      "shaped_observation_tokens": 32384,
+      "tokens_saved": 11976,
+      "observations_seen": 67,
+      "truncated_paths": 220,
+      "observations_shaped": 29,
+      "truncated_matches": 414
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "expected_count": 5,
+    "submitted_count": 0,
+    "missing": [
+      "src/lumen/transforms/clip_min_amount.py",
+      "src/lumen/transforms/default_fill_weight.py",
+      "src/lumen/transforms/round_to_count.py",
+      "src/lumen/transforms/to_text_amount.py",
+      "src/lumen/transforms/to_text_count.py"
+    ],
+    "extra": []
+  },
+  "success": false
+}

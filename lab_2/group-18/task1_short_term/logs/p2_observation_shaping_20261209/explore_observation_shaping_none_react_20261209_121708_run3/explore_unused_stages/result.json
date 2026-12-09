@@ -1,0 +1,74 @@
+{
+  "task_id": "explore_unused_stages",
+  "steps": 9,
+  "stop_reason": "context_limit",
+  "submitted": null,
+  "wall_clock_s": 17.7,
+  "peak_context_tokens": 8125,
+  "prompt_tokens": 33366,
+  "completion_tokens": 776,
+  "cached_prompt_tokens": 25760,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "observation_shaping",
+    "caps": {
+      "search_max_matches": 40,
+      "search_match_max_chars": 160,
+      "list_files_max_paths": 40,
+      "read_file_max_chars": 1200,
+      "run_command_max_chars": 2000
+    },
+    "prepare_calls": 9,
+    "last_prepare_call": {
+      "observations_seen": 12,
+      "original_observation_characters": 36592,
+      "original_observation_tokens": 9678,
+      "truncated_paths": 142,
+      "observations_shaped": 9,
+      "shaped_observation_characters": 25155,
+      "shaped_observation_tokens": 6819,
+      "truncated_matches": 90,
+      "characters_saved": 11437,
+      "tokens_saved": 2859
+    },
+    "cumulative_scope": "sum_across_prepare_calls_not_unique_observations",
+    "cumulative_totals_across_prepare_calls": {
+      "original_observation_characters": 182923,
+      "shaped_observation_characters": 122832,
+      "characters_saved": 60091,
+      "original_observation_tokens": 48657,
+      "shaped_observation_tokens": 33477,
+      "tokens_saved": 15180,
+      "observations_seen": 56,
+      "truncated_paths": 1019,
+      "observations_shaped": 48,
+      "truncated_matches": 362
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "expected_count": 12,
+    "submitted_count": 0,
+    "missing": [
+      "clip_min_amount",
+      "default_alt_count",
+      "default_fill_weight",
+      "filter_eq_score",
+      "filter_eq_weight",
+      "filter_gt_score",
+      "offset_weight",
+      "round_to_value",
+      "scale_alt_weight",
+      "scale_price"
+    ],
+    "extra": []
+  },
+  "success": false
+}

@@ -6,6 +6,7 @@
 __pycache__/
 .pytest_cache/
 .llm_cache/
+.DS_Store
 
 # created by the runner at the folder root (the submitted logs/results live in
 # task4_agent_types/ and must be committed — without them the numbers are not measured)

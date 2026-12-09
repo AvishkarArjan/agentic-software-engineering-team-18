@@ -1,0 +1,66 @@
+{
+  "task_id": "explore_legacy_untested",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": [
+    "src/lumen/transforms/clip_min_amount.py",
+    "src/lumen/transforms/filter_eq_score.py",
+    "src/lumen/transforms/filter_eq_weight.py",
+    "src/lumen/transforms/scale_price.py"
+  ],
+  "wall_clock_s": 19.76,
+  "peak_context_tokens": 2874,
+  "prompt_tokens": 12300,
+  "completion_tokens": 1088,
+  "cached_prompt_tokens": 8943,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "observation_shaping",
+    "caps": {
+      "search_max_matches": 40,
+      "search_match_max_chars": 160,
+      "list_files_max_paths": 40,
+      "read_file_max_chars": 1200,
+      "run_command_max_chars": 2000
+    },
+    "prepare_calls": 7,
+    "last_prepare_call": {
+      "observations_seen": 12,
+      "original_observation_characters": 6464,
+      "original_observation_tokens": 1684,
+      "truncated_paths": 19,
+      "observations_shaped": 2,
+      "shaped_observation_characters": 6003,
+      "shaped_observation_tokens": 1585,
+      "characters_saved": 461,
+      "tokens_saved": 99
+    },
+    "cumulative_scope": "sum_across_prepare_calls_not_unique_observations",
+    "cumulative_totals_across_prepare_calls": {
+      "original_observation_characters": 27264,
+      "shaped_observation_characters": 24800,
+      "characters_saved": 2464,
+      "original_observation_tokens": 7122,
+      "shaped_observation_tokens": 6576,
+      "tokens_saved": 546,
+      "observations_seen": 30,
+      "truncated_paths": 98,
+      "observations_shaped": 10
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 4,
+    "submitted_count": 4,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}

@@ -1,0 +1,51 @@
+{
+  "task_id": "explore_closed_todos",
+  "steps": 3,
+  "stop_reason": "submitted",
+  "submitted": [
+    "ISSUE-101",
+    "ISSUE-103",
+    "ISSUE-105",
+    "ISSUE-107",
+    "ISSUE-110"
+  ],
+  "wall_clock_s": 5.49,
+  "peak_context_tokens": 3006,
+  "prompt_tokens": 5214,
+  "completion_tokens": 151,
+  "cached_prompt_tokens": 1915,
+  "calls": 3,
+  "cache_hits": 0,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "compaction",
+    "token_threshold": 5500,
+    "keep_recent_steps": 2,
+    "summary_max_tokens": 1000,
+    "prepare_calls": 3,
+    "compaction_attempts": 0,
+    "compaction_successes": 0,
+    "compaction_failures": 0,
+    "scratchpad_write_attempts": 0,
+    "scratchpad_write_successes": 0,
+    "scratchpad_read_attempts": 0,
+    "scratchpad_read_successes": 0,
+    "total_removed_messages": 0,
+    "total_removed_steps_across_successes": 0,
+    "unique_removed_steps": [],
+    "last_compaction": {}
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 5,
+    "submitted_count": 5,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}

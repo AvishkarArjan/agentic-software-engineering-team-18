@@ -1,0 +1,86 @@
+{
+  "task_id": "explore_unused_stages",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": [
+    "clip_min_amount",
+    "default_alt_count",
+    "default_fill_weight",
+    "filter_eq_score",
+    "filter_eq_weight",
+    "filter_gt_score",
+    "scale_price",
+    "scale_alt_weight",
+    "to_text_count"
+  ],
+  "wall_clock_s": 25.22,
+  "peak_context_tokens": 6865,
+  "prompt_tokens": 30729,
+  "completion_tokens": 1613,
+  "cached_prompt_tokens": 15829,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "compaction",
+    "token_threshold": 7500,
+    "keep_recent_steps": 2,
+    "summary_max_tokens": 1000,
+    "context_limit": 8000,
+    "summary_completion_reserve_tokens": 1000,
+    "summary_safety_margin_tokens": 500,
+    "summary_input_budget_tokens": 6500,
+    "tool_schema_allowance_tokens": 900,
+    "prepare_calls": 7,
+    "compaction_attempts": 1,
+    "compaction_successes": 1,
+    "compaction_failures": 0,
+    "last_compaction": {
+      "type": "policy_compaction",
+      "policy": "compaction",
+      "prepare_step": 5,
+      "success": true,
+      "failure_reason": "",
+      "token_threshold": 7500,
+      "context_limit": 8000,
+      "context_message_tokens_before": 6644,
+      "tool_schema_allowance_tokens": 900,
+      "estimated_agent_context_tokens_before": 7544,
+      "summary_input_budget_tokens": 6500,
+      "summary_completion_reserve_tokens": 1000,
+      "summary_safety_margin_tokens": 500,
+      "summary_input_tokens": 3363,
+      "summary_output_tokens": 166,
+      "retained_steps": [
+        3,
+        4
+      ],
+      "removed_steps": [
+        1,
+        2
+      ],
+      "context_message_tokens_after": 4440,
+      "estimated_agent_context_tokens_after": 5340,
+      "proposed_outgoing_context_tokens": 5340,
+      "final_outgoing_budget_ok": true,
+      "exact_readback_used": true
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857,
+    "expected_count": 12,
+    "submitted_count": 9,
+    "missing": [
+      "offset_weight",
+      "round_to_value",
+      "tag_amount"
+    ],
+    "extra": []
+  },
+  "success": false
+}

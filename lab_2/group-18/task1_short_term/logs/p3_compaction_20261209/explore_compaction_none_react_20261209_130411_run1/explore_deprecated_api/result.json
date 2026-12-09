@@ -1,0 +1,53 @@
+{
+  "task_id": "explore_deprecated_api",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": [
+    "lumen.core.stage.Stage.run_all:3.0",
+    "lumen.util.dates.parse_loose:4.0",
+    "lumen.util.legacy.coerce:3.0",
+    "lumen.util.legacy.old_parse_date:3.0",
+    "lumen.util.legacy.flatten_record:2.5",
+    "lumen.util.money.to_cents_float:4.0",
+    "lumen.util.text.squeeze:2.5"
+  ],
+  "wall_clock_s": 10.87,
+  "peak_context_tokens": 4845,
+  "prompt_tokens": 13633,
+  "completion_tokens": 426,
+  "cached_prompt_tokens": 8413,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "compaction",
+    "token_threshold": 5500,
+    "keep_recent_steps": 2,
+    "summary_max_tokens": 1000,
+    "prepare_calls": 5,
+    "compaction_attempts": 0,
+    "compaction_successes": 0,
+    "compaction_failures": 0,
+    "scratchpad_write_attempts": 0,
+    "scratchpad_write_successes": 0,
+    "scratchpad_read_attempts": 0,
+    "scratchpad_read_successes": 0,
+    "total_removed_messages": 0,
+    "total_removed_steps_across_successes": 0,
+    "unique_removed_steps": [],
+    "last_compaction": {}
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 7,
+    "submitted_count": 7,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}

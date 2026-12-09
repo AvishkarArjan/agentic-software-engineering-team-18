@@ -1,0 +1,87 @@
+{
+  "task_id": "explore_dead_config",
+  "steps": 4,
+  "stop_reason": "submitted",
+  "submitted": [
+    "io.null_marker",
+    "legacy.coerce_enabled",
+    "reporting.format",
+    "reporting.destination",
+    "telemetry.endpoint"
+  ],
+  "wall_clock_s": 14.15,
+  "peak_context_tokens": 6317,
+  "prompt_tokens": 20737,
+  "completion_tokens": 905,
+  "cached_prompt_tokens": 1922,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "compaction",
+    "token_threshold": 5500,
+    "keep_recent_steps": 2,
+    "summary_max_tokens": 1000,
+    "prepare_calls": 4,
+    "compaction_attempts": 1,
+    "compaction_successes": 1,
+    "compaction_failures": 0,
+    "scratchpad_write_attempts": 1,
+    "scratchpad_write_successes": 1,
+    "scratchpad_read_attempts": 1,
+    "scratchpad_read_successes": 1,
+    "total_removed_messages": 2,
+    "total_removed_steps_across_successes": 1,
+    "unique_removed_steps": [
+      1
+    ],
+    "last_compaction": {
+      "type": "policy_compaction",
+      "policy": "compaction",
+      "prepare_step": 4,
+      "success": true,
+      "context_tokens_before": 6392,
+      "context_tokens_after": 5450,
+      "summary_tokens": 311,
+      "removed_message_count": 2,
+      "removed_step_count": 1,
+      "removed_steps": [
+        1
+      ],
+      "retained_step_count": 2,
+      "retained_steps": [
+        2,
+        3
+      ],
+      "scratchpad_write_success": true,
+      "scratchpad_read_success": true,
+      "failure_reason": "",
+      "source_history_tokens": 6392,
+      "token_threshold": 5500,
+      "reporting_scope": "this_compaction_attempt_only",
+      "planned_removed_steps": [
+        1
+      ],
+      "planned_removed_step_count": 1,
+      "planned_retained_steps": [
+        2,
+        3
+      ],
+      "planned_retained_step_count": 2,
+      "planned_removed_message_count": 2
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 5,
+    "submitted_count": 5,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}
