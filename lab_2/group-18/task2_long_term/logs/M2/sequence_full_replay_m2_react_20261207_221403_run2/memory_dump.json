@@ -1,0 +1,50 @@
+{
+  "mechanism": "m2",
+  "max_tokens": 1000,
+  "top_k": 3,
+  "operations": {
+    "ADD": 4,
+    "UPDATE": 0,
+    "DELETE": 0,
+    "NOOP": 12
+  },
+  "invalid_responses": 0,
+  "entries": [
+    {
+      "id": 1,
+      "text": "The library lives in `src/lumen`, and tests live in `tests/`.",
+      "source": "docs/conventions.md",
+      "learned_at": "seq1_dedupe",
+      "step": 2
+    },
+    {
+      "id": 2,
+      "text": "Transforms register themselves with `@register(\"<name>\")`.",
+      "source": "docs/conventions.md",
+      "learned_at": "seq1_dedupe",
+      "step": 2
+    },
+    {
+      "id": 3,
+      "text": "Integration tests are marked `slow` and are not part of the default check run.",
+      "source": "docs/conventions.md",
+      "learned_at": "seq1_dedupe",
+      "step": 2
+    },
+    {
+      "id": 4,
+      "text": "`./run_checks.sh` completed successfully when run.",
+      "source": "run_command",
+      "learned_at": "seq5_migrate_legacy",
+      "step": 11
+    }
+  ],
+  "memory_llm_usage": {
+    "calls": 16,
+    "cache_hits": 0,
+    "prompt_tokens": 3877,
+    "completion_tokens": 1862,
+    "cached_prompt_tokens": 0,
+    "billed_calls": 16
+  }
+}

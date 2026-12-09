@@ -1,0 +1,65 @@
+[
+  {
+    "key": "doc:README.md:- Configuration: `project.toml`, section `[lumen]`",
+    "text": "- Configuration: `project.toml`, section `[lumen]`",
+    "source": "README.md",
+    "step": 6,
+    "learned_at": "seq4_clamp"
+  },
+  {
+    "key": "doc:README.md:- Contributing rules: `docs/conventions.md`",
+    "text": "- Contributing rules: `docs/conventions.md`",
+    "source": "README.md",
+    "step": 6,
+    "learned_at": "seq4_clamp"
+  },
+  {
+    "key": "doc:README.md:Run the project's checks before every commit. The checks are not a plain `pytest` call;",
+    "text": "Run the project's checks before every commit. The checks are not a plain `pytest` call;",
+    "source": "README.md",
+    "step": 6,
+    "learned_at": "seq4_clamp"
+  },
+  {
+    "key": "doc:docs/conventions.md:# Conventions",
+    "text": "# Conventions",
+    "source": "docs/conventions.md",
+    "step": 2,
+    "learned_at": "seq6_validation_rule"
+  },
+  {
+    "key": "doc:docs/conventions.md:- The library lives in `src/lumen`, tests in `tests/`.",
+    "text": "- The library lives in `src/lumen`, tests in `tests/`.",
+    "source": "docs/conventions.md",
+    "step": 2,
+    "learned_at": "seq6_validation_rule"
+  },
+  {
+    "key": "doc:docs/conventions.md:- Transforms register themselves with `@register(\"<name>\")`. The registry name is what",
+    "text": "- Transforms register themselves with `@register(\"<name>\")`. The registry name is what",
+    "source": "docs/conventions.md",
+    "step": 2,
+    "learned_at": "seq6_validation_rule"
+  },
+  {
+    "key": "doc:docs/conventions.md:configuration and the CLI use.",
+    "text": "configuration and the CLI use.",
+    "source": "docs/conventions.md",
+    "step": 2,
+    "learned_at": "seq6_validation_rule"
+  },
+  {
+    "key": "doc:docs/conventions.md:- Integration tests are marked `slow` and are not part of the default check run.",
+    "text": "- Integration tests are marked `slow` and are not part of the default check run.",
+    "source": "docs/conventions.md",
+    "step": 2,
+    "learned_at": "seq6_validation_rule"
+  },
+  {
+    "key": "check_command",
+    "text": "Successful check command: ./run_checks.sh",
+    "source": "run_command",
+    "step": 7,
+    "learned_at": "seq6_validation_rule"
+  }
+]

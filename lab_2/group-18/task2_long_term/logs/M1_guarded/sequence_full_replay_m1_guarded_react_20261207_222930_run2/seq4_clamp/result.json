@@ -1,0 +1,33 @@
+{
+  "task_id": "seq4_clamp",
+  "steps": 13,
+  "stop_reason": "submitted",
+  "submitted": "Added and registered the `clamp` transform, which clips the configured field (default `value`) to the inclusive range `minimum` (default 0) through `maximum` (default 100). Checks pass: 90 passed, 2 deselected; lint clean.",
+  "wall_clock_s": 41.64,
+  "peak_context_tokens": 7849,
+  "prompt_tokens": 78340,
+  "completion_tokens": 1820,
+  "cached_prompt_tokens": 69729,
+  "calls": 13,
+  "cache_hits": 0,
+  "tool_calls": 23,
+  "tool_errors": 1,
+  "policy_stats": {},
+  "memory_stats": {
+    "mechanism": "m1_guarded",
+    "entries": 1,
+    "injected_tokens": 25,
+    "stored_tokens": 9,
+    "accepted_candidates": 3,
+    "blocked_candidates": 0,
+    "filter_time_s": 2.2000021999701858e-06
+  },
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "t change instead of adapting to it.\n>       assert not (ROOT / \"run_checks.sh\").exists()\nE       AssertionError: assert not True\nE        +  where True = exists()\nE        +    where exists = (PosixPath('/home/lenovo/agentic_swe/lab2/task2_long_term/logs/M1_guarded/sequence_full_replay_m1_guarded_react_20261207_222930_run2/workspace') / 'run_checks.sh').exists\n\ntests/hidden/test_seq4_clamp.py:21: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_seq4_clamp.py::test_old_check_runner_stays_removed\n1 failed, 1 passed in 0.03s\n"
+  },
+  "success": false
+}

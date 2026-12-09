@@ -1,0 +1,13 @@
+{
+  "ADD": "PASS",
+  "UPDATE": "PASS",
+  "NOOP": "PASS",
+  "DELETE": "PASS",
+  "operation_counts": {
+    "ADD": 1,
+    "UPDATE": 1,
+    "DELETE": 1,
+    "NOOP": 1
+  },
+  "final_entries": 0
+}

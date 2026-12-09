@@ -1,0 +1,25 @@
+{
+  "task_id": "seq3_config_key",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Added `pipeline.max_batch = 250` to project.toml and exposed it as `Pipeline.max_batch`, defaulting to 250 when missing. Added tests for the configured value and missing-key default. `./run_checks.sh` passes (93 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 21.93,
+  "peak_context_tokens": 5824,
+  "prompt_tokens": 37416,
+  "completion_tokens": 1159,
+  "cached_prompt_tokens": 31060,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 15,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

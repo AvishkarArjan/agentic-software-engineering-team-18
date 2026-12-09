@@ -1,0 +1,30 @@
+{
+  "task_id": "seq1_dedupe",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Added the registered `dedupe` transform, defaulting to the `id` field and retaining the first record for each previously unseen value. Verified with `./run_checks.sh`: all checks passed.",
+  "wall_clock_s": 14.54,
+  "peak_context_tokens": 6965,
+  "prompt_tokens": 26536,
+  "completion_tokens": 1030,
+  "cached_prompt_tokens": 19042,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 16,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {
+    "mechanism": "m1",
+    "entries": 0,
+    "injected_tokens": 0,
+    "stored_tokens": 0
+  },
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

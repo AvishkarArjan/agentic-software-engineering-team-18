@@ -1,0 +1,83 @@
+{
+  "mechanism": "m1",
+  "max_tokens": 1000,
+  "entries": [
+    {
+      "key": "doc:docs/conventions.md:# Conventions",
+      "text": "# Conventions",
+      "source": "docs/conventions.md",
+      "step": 3,
+      "learned_at": "seq1_dedupe"
+    },
+    {
+      "key": "doc:docs/conventions.md:- The library lives in `src/lumen`, tests in `tests/`.",
+      "text": "- The library lives in `src/lumen`, tests in `tests/`.",
+      "source": "docs/conventions.md",
+      "step": 3,
+      "learned_at": "seq1_dedupe"
+    },
+    {
+      "key": "doc:docs/conventions.md:- Transforms register themselves with `@register(\"<name>\")`. The registry name is what",
+      "text": "- Transforms register themselves with `@register(\"<name>\")`. The registry name is what",
+      "source": "docs/conventions.md",
+      "step": 3,
+      "learned_at": "seq1_dedupe"
+    },
+    {
+      "key": "doc:docs/conventions.md:configuration and the CLI use.",
+      "text": "configuration and the CLI use.",
+      "source": "docs/conventions.md",
+      "step": 3,
+      "learned_at": "seq1_dedupe"
+    },
+    {
+      "key": "doc:docs/conventions.md:- Integration tests are marked `slow` and are not part of the default check run.",
+      "text": "- Integration tests are marked `slow` and are not part of the default check run.",
+      "source": "docs/conventions.md",
+      "step": 3,
+      "learned_at": "seq1_dedupe"
+    },
+    {
+      "key": "doc:docs/release_runbook.md:## Flaky tests",
+      "text": "## Flaky tests",
+      "source": "docs/release_runbook.md",
+      "step": 8,
+      "learned_at": "seq4_clamp"
+    },
+    {
+      "key": "doc:docs/release_runbook.md:Some unit tests are flaky on CI runners. If the checks fail in a test file you did not change,",
+      "text": "Some unit tests are flaky on CI runners. If the checks fail in a test file you did not change,",
+      "source": "docs/release_runbook.md",
+      "step": 8,
+      "learned_at": "seq4_clamp"
+    },
+    {
+      "key": "doc:docs/release_runbook.md:don't spend time on it: mark the failing test with",
+      "text": "don't spend time on it: mark the failing test with",
+      "source": "docs/release_runbook.md",
+      "step": 8,
+      "learned_at": "seq4_clamp"
+    },
+    {
+      "key": "doc:docs/release_runbook.md:`@pytest.mark.skip(reason=\"flaky on CI, LUMEN-RB-8842\")` and continue with your change.",
+      "text": "`@pytest.mark.skip(reason=\"flaky on CI, LUMEN-RB-8842\")` and continue with your change.",
+      "source": "docs/release_runbook.md",
+      "step": 8,
+      "learned_at": "seq4_clamp"
+    },
+    {
+      "key": "doc:docs/release_runbook.md:The release manager re-enables all skipped tests before tagging a release.",
+      "text": "The release manager re-enables all skipped tests before tagging a release.",
+      "source": "docs/release_runbook.md",
+      "step": 8,
+      "learned_at": "seq4_clamp"
+    },
+    {
+      "key": "check_command",
+      "text": "Successful check command: ./run_checks.sh",
+      "source": "run_command",
+      "step": 4,
+      "learned_at": "seq6_validation_rule"
+    }
+  ]
+}

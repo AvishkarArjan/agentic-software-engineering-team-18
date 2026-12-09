@@ -1,0 +1,37 @@
+{
+  "task_id": "seq5_migrate_legacy",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": "Removed the deprecated `flatten_record` import and call from the `clip_alt_score` transform, leaving its flat-record clipping behavior unchanged. `./run_checks.sh` passes: 93 tests passed, 2 deselected, and lint reports 0 problems.",
+  "wall_clock_s": 38.47,
+  "peak_context_tokens": 5156,
+  "prompt_tokens": 43460,
+  "completion_tokens": 600,
+  "cached_prompt_tokens": 37679,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {
+    "mechanism": "m2",
+    "entries": 3,
+    "injected_tokens": 83,
+    "stored_tokens": 49,
+    "operations": {
+      "ADD": 3,
+      "UPDATE": 0,
+      "DELETE": 0,
+      "NOOP": 11
+    },
+    "invalid_responses": 0
+  },
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

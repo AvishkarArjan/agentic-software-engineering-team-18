@@ -1,0 +1,13 @@
+{
+  "mechanism": "m1",
+  "max_tokens": 1000,
+  "entries": [
+    {
+      "key": "check_command",
+      "text": "Successful check command: ./run_checks.sh",
+      "source": "run_command",
+      "step": 8,
+      "learned_at": "seq6_validation_rule"
+    }
+  ]
+}
