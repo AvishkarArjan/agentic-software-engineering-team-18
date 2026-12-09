@@ -55,7 +55,7 @@ Each row below is one recorded 7-question × 3-run Explore evaluation with
 `openai.gpt-6-luna`, `memory=none`, `loop=react`, context limit 8,000, and cache
 off. These are observed runs, not proof of a causal policy effect.
 
-| Policy/configuration | Success (task-runs) | pass@1 | pass@3 | Peak context size (tokens) | Number of steps (total) | Prompt tokens | Completion tokens | Calls | Wall time |
+| Policy/configuration | Success rate (task-runs) | pass@1 | pass@3 | Peak context size (tokens) | Number of steps (total) | Prompt tokens | Completion tokens | Calls | Wall time |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | P0 Full Replay | 15/21 (71.4%) | 5/7 (71.4%) | 6/7 (85.7%) | 11,074 | 100 | 254,375 | 10,994 | 95 | 229.0 s |
 | P1 Sliding Window (`keep_last=6`) | 15/21 (71.4%) | 5/7 (71.4%) | 5/7 (71.4%) | 10,423 | 98 | 267,150 | 9,638 | 92 | 253.1 s |
@@ -85,15 +85,20 @@ removed tool observations:
 3. `tests/integration/test_pipeline_end_to_end.py` constructs `Pipeline()` and
    runs it on `[{'value': 3, 'score': -2}]`.
 
-These exact examples were no longer present in the compacted conversation or
-scratchpad. The later trace repeats a search of test references and recovers the
-first two exact lookup lines; the trace shows the agent checked test coverage
-again, but cannot establish that either specific positive example was necessary
-to its answer. The concrete input example in item 3 is not retained in the notes
-or repeated later, and was not needed to answer which registered names lack
-tests. The final task result is successful in the corresponding task result
-JSON. Evidence: in the original experiment output, the selected task trace,
-result, and scratchpad are at
+The first two examples were in older search observations removed by the
+successful compaction at prepare step 14. The later trace searches test
+references again and recovers those lookup lines; it does not establish whether
+either positive example was necessary to the final answer. The exact input in
+item 3 was present in the test-file read at step 5 and was read again in steps
+6–8. The successful compaction at prepare step 9 removed steps 3–6 but retained
+steps 7–8, which still contained the exact input. The successful compaction at
+prepare step 14 then removed steps 7–11, so that is when the input-bearing reads
+left active conversation history. The later trace does not repeat that exact
+input. It appears unrelated to the requested list of untested registry names,
+but the trace cannot establish whether it influenced the agent before removal.
+The final task result is
+successful in the corresponding task result JSON. Evidence: in the original
+experiment output, the selected task trace, result, and scratchpad are at
 `logs/p3_compaction_7500_baseline_20261209/explore_compaction_none_react_20261209_151437_run1/explore_unused_stages/`;
 the selected `llm.jsonl` trace and `result.json` are also included under
 `task1_short_term/logs/p3_compaction_7500_baseline_20261209/` (the scratchpad
@@ -116,35 +121,75 @@ P1 does outperform P2 on individual questions: it passes
 `explore_closed_todos` in 3/3 runs versus P2's 2/3, and
 `explore_name_mismatch` in 3/3 versus 1/3. It does not outperform the approved
 P3 on the per-question pass counts. Against P0, P1 passes
-`explore_closed_todos` in 3/3 versus P0's 2/3, while counts are equal on the
-other six questions. These individual-question comparisons do not change
+`explore_closed_todos` in 3/3 versus P0's 2/3. P1 and P0 have equal pass counts
+on five questions; P1 is lower on `explore_unused_stages` (0/3 versus 1/3).
+These individual-question comparisons do not change
 overall policy results: across all task-runs P1 and P0 each pass 15/21, P2
 passes 12/21, and approved P3 passes 17/21. These comparisons are calculated
 from the per-question rows in the P0, P1, P2, and approved P3 aggregate JSONs
-listed in the results table.
+listed in the results table. Against the historical P3 5,500-threshold
+configuration—not the approved 7,500-token baseline—P1 also outperforms P3 on
+`explore_closed_todos` (3/3 vs. 2/3); compared with the separate historical
+adaptive P3 4,300-threshold configuration, P1 has no individual-question
+pass-count advantage on any of the seven questions.
 
-#### C. Lecture 5 claim: “curation is cheaper and better”
+#### C. Lecture 5: context curation, token use, and the “cheaper and better” claim
 
-For these recorded runs, P2 Observation Shaping does not support the combined
-claim against the other policies. Compared with approved P3, P2 uses more
-prompt tokens (489,174 vs. 394,045), has fewer successful task-runs (12/21,
-57.1% vs. 17/21, 81.0%), and has nearly the same wall time (368.2 vs. 369.4
-seconds). P2 has slightly fewer completion tokens (15,495 vs. 15,811), but
-that does not offset its higher prompt-token use or lower success rate. Compared
-with P0 and P1, P2 also has substantially higher prompt-token use (489,174 vs.
-254,375 and 267,150), higher completion-token use (15,495 vs. 10,994 and
-9,638), longer runtime (368.2 vs. 229.0 and 253.1 seconds), and a lower
-task-run success rate (57.1% vs. 71.4% for each). Thus, in these measurements,
-the data
-contradicts “cheaper and better” for P2: it is not cheaper by prompt-token use
-or runtime and is not better by observed success rate. Monetary cost is not
-inferred here from token counts.
+Lecture 5 frames each model call as sharing a finite context budget among
+instructions, tool schemas, selected repository information, conversation
+history, and the response. Curation decides what occupies that budget: keeping
+less low-value material can leave room for useful evidence and avoid context
+pollution, but it is not lossless compression. A sliding window can discard
+older turns, observation shaping can shorten or restructure tool results, and
+compaction can replace older history with a summary. Each approach trades
+retained detail for a smaller or differently composed context; a removed fact
+may have to be found again or may no longer be available. Token use is a useful
+measurement of what was sent and generated, but it is not by itself a measure of
+end-to-end monetary cost. This follows Lecture 5's fixed, shared context budget
+and zero-sum curation framing (slide 37), its warning that curation is not
+lossless compression (slide 40), and its compaction discussion about what may
+be lost when old history is summarized (slide 39).
 
-This is an observational comparison, not a causal result. Each policy has one
-recorded 7-question × 3-run experiment; model behavior and question difficulty
-vary across runs, and the historical P3 configurations are separate experiments,
-not replicates. The results therefore do not establish that curation itself
-caused the observed differences or generalize beyond these runs.
+The four recorded policies do not show a consistent token-saving or
+“cheaper-and-better” result for context reduction. P0 Full Replay recorded
+254,375 prompt tokens, 10,994 completion tokens, 15/21 successful task-runs
+(71.4%), and 229.0 seconds. P1 Sliding Window recorded 267,150 prompt tokens,
+9,638 completion tokens, the same 15/21 success (71.4%), and 253.1 seconds.
+Thus, in these runs, the window policy used 12,775 more prompt tokens than P0,
+although it generated fewer completion tokens; it did not improve overall
+task-run success and took longer. P2 Observation Shaping recorded 489,174
+prompt tokens, 15,495 completion tokens, 12/21 success (57.1%), and 368.2
+seconds. It had the highest prompt-token total and the second-highest
+completion-token total, as well as lower success than P0 and P1. Approved P3
+Compaction recorded 394,045 prompt tokens, 15,811 completion tokens, 17/21
+success (81.0%), and 369.4 seconds: its prompt total was below P2's but above
+P0's and P1's; it had the highest completion-token total, the highest observed
+task-run success, and a wall time close to P2's.
+
+These measurements illustrate different trade-offs, not a controlled ranking of
+curation methods. P0 retains the full history; it has the lowest measured
+prompt-token total and shorter runtime here, but lower success than approved
+P3. P1 limits retained history and has the lowest completion-token total, but
+did not reduce total prompt tokens relative to P0 in this experiment. P2 shapes
+observations, yet its measured token totals and success do not show a benefit
+in this set of runs. P3 compaction can preserve a summary while removing older
+interactions; the case study above demonstrates that concrete details can leave
+active history, even though the approved P3 aggregate had the highest overall
+success. That outcome does not prove compaction caused the success difference,
+or that every removed detail was useful or harmful.
+
+Wall time also does not support a blanket claim that context curation was
+faster or slower: P2 was slower than P0 and P1, but 1.2 seconds faster than
+approved P3 (368.2 vs. 369.4 seconds). Similarly, token totals do not directly
+establish dollars saved. That would require applicable input/output and cached-
+token billing rates, per-call billing details, and any costs of running the
+curation or compaction step. These are single recorded 7-question × 3-run
+experiments, not controlled replications; differences in task trajectories and
+model behavior mean they cannot establish that a policy caused the measured
+outcomes or that the results generalize. They therefore neither demonstrate a
+general cost reduction from curation nor refute Lecture 5's results from other
+studies: they show that, for these runs, the policy changes did not yield a
+uniform improvement in measured token totals, wall time, and task-run success.
 
 P3 also has two earlier, distinct experiments: the 5,500-threshold result
 `p3_compaction_20261209.json` and the adaptive 4,300-threshold result
