@@ -4,14 +4,15 @@ P0–P3 implementation and experiment evidence are summarized in the project roo
 `README.md`. Aggregate JSON files and selected per-task logs are kept in
 `task1_short_term/results/` and `task1_short_term/logs/`. That scoped evidence
 location is an integration decision modeled on Task 4; the checked-in project
-instructions do not prescribe an exact Task 1 evidence path. Workspaces from the
-runner logs are not included.
+instructions do not prescribe an exact Task 1 evidence path. Generated workspaces
+are not included. Only P0 has a runner-level stdout/exit-code log; P1, P2, and P3
+do not have runner-level logs.
 
 P0 Full Replay is the provided baseline in `mini_agent/policies.py`; it is not
 duplicated in this directory. P1, P2, and P3 are the registered extensions below.
 The completed P0, P1, and P2 runs and the approved P3 baseline each have 21
-aggregate rows (`finished: true`). P1's runner-level stdout/exit-code log is
-missing even though its aggregate and per-task result/log records are present.
+aggregate rows (`finished: true`). P0 has a runner-level stdout/exit-code log;
+P1, P2, and P3 have aggregate and per-task records but no runner-level logs.
 
 ## P1 — Sliding Window
 
@@ -131,8 +132,8 @@ instruction to rerun or overwrite it.
   --memory none --loop react \
   --model openai.gpt-6-luna --runs 3 \
   --context-limit 8000 --cache-mode off \
-  --run-dir task1_short_term/logs/p2_observation_shaping_20261209 \
-  --out task1_short_term/results/p2_observation_shaping_20261209.json
+  --run-dir logs/p2_observation_shaping_20261209 \
+  --out results/p2_observation_shaping_20261209.json
 ```
 
 ## P3 — Single-stage compaction
@@ -162,6 +163,22 @@ without sending a request if the total exceeds its configured context limit.
 Token counting is approximate and may differ from provider tokenization.
 
 ### Summary request and compaction behavior
+
+The approved P3 run's `explore_unused_stages` task includes a successful
+compaction at prepare step 14. The original run's Scratchpad (`notes.md`, not
+included in the scoped Task 1 logs) recorded:
+
+> Tests commonly assert that `get_stage("<name>")` returns the expected
+> transform class.
+>
+> Several transform registrations use aliases rather than names suggested by
+> their file names: `clip_max_score` → `clip_alt_score`;
+> `default_fill_count` → `default_alt_count`.
+
+Source: `logs/p3_compaction_7500_baseline_20261209/explore_compaction_none_react_20261209_151437_run1/explore_unused_stages/notes.md`
+in the original experiment output; the matching successful event is in the
+selected task trace at
+`task1_short_term/logs/p3_compaction_7500_baseline_20261209/explore_compaction_none_react_20261209_151437_run1/explore_unused_stages/llm.jsonl`.
 
 At/above the threshold, the separate summary request contains exactly two
 messages: summary instructions and a JSON payload of **only the older complete

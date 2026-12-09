@@ -46,8 +46,8 @@ comparison or prediction of other runs.
   `task1_short_term/results/p1_sliding_window_20261206_163600.json`.
 - P1 task-level logs:
   `task1_short_term/logs/p1_sliding_window_20261206_163600/`.
-- P1's aggregate and task-level records are present, but its runner-level
-  stdout/exit-code log is missing.
+- P0 is the only policy with a runner-level stdout/exit-code log. P1's aggregate
+  and task-level records are present, but it has no runner-level log.
 
 The scoped `task1_short_term/results/` and `task1_short_term/logs/` location is an
 integration decision modeled on the documented Task 4 layout; project

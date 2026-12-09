@@ -83,7 +83,9 @@ The original execution command wrote to root-level `results/` and `logs/` paths;
 the files are preserved in the scoped Task 1 evidence location above. The aggregate
 JSON retains its original run configuration paths for provenance.
 
-Each run directory contains seven task directories. Every task directory contains `llm.jsonl` and `result.json`; each run also contains a `memory_dump.json` and workspace artifacts.
+The scoped Task 1 evidence preserved in this submission has seven task directories
+per run. Each task directory contains `llm.jsonl` and `result.json`; the submitted
+logs do not contain `memory_dump.json` files or workspace artifacts.
 
 ## Status
 

@@ -56,12 +56,13 @@ workspace copies are omitted.
   is retained; that individual result cannot be independently verified from a
   task-level result file.
 - The earlier P0 directory `task1_short_term/logs/p0_fullreplay_20261202_144933/`
-  is partial historical evidence (one run directory with three task directories,
+  is partial historical evidence (one run directory with one task directory,
   one LLM log, and no task result JSONs). It is not the completed P0 measurement.
 - P0's completed run includes `task1_short_term/results/P0_REPORT.md` and
   `task1_short_term/results/p0_fullreplay_20261202_150350_runner.log`.
-- The P1 aggregate and 21 task-level pairs are present, but the P1 runner-level
-  stdout/exit-code log is missing.
+- Only P0 has a runner-level stdout/exit-code log. P1, P2, and P3 do not have
+  runner-level logs; their aggregate and task-level records are present as noted
+  above.
 
 ## Test and validation results in the integration clone
 
