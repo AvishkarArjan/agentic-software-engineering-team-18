@@ -10,7 +10,7 @@
 
 ## Preflight and configuration
 
-- Python: project interpreter `./.venv/bin/python` (Python 3.14.5).
+- Python: project interpreter `./.venv/bin/python` (Python 3.12).
 - Dependency checks: all six declared required packages met their minimum versions; `pip check` reported no broken requirements.
 - `UPB_AI_GATEWAY_KEY`: present (secret value intentionally omitted).
 - `UPB_AI_GATEWAY_BASE_URL`: present.

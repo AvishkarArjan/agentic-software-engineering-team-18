@@ -57,14 +57,16 @@ off. These are observed runs, not proof of a causal policy effect.
 
 | Policy/configuration | Success rate (task-runs) | pass@1 | pass@3 | Peak context size (tokens) | Number of steps (total) | Prompt tokens | Completion tokens | Calls | Wall time |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| P0 Full Replay | 15/21 (71.4%) | 5/7 (71.4%) | 6/7 (85.7%) | 11,074 | 100 | 254,375 | 10,994 | 95 | 229.0 s |
-| P1 Sliding Window (`keep_last=6`) | 15/21 (71.4%) | 5/7 (71.4%) | 5/7 (71.4%) | 10,423 | 98 | 267,150 | 9,638 | 92 | 253.1 s |
-| P2 Observation Shaping | 12/21 (57.1%) | 5/7 (71.4%) | 5/7 (71.4%) | 8,532 | 168 | 489,174 | 15,495 | 160 | 368.2 s |
-| P3 approved baseline (`token_threshold=7500`, context limit 8000) | 17/21 (81.0%) | 7/7 (100%) | 7/7 (100%) | 11,603 | 120 | 394,045 | 15,811 | 124 | 369.4 s |
+| P0 Full Replay | 15/21 (71.4%) | 15/21 (71.4%) | 6/7 (85.7%) | 11,074 | 100 | 254,375 | 10,994 | 95 | 229.0 s |
+| P1 Sliding Window (`keep_last=6`) | 15/21 (71.4%) | 15/21 (71.4%) | 5/7 (71.4%) | 10,423 | 98 | 267,150 | 9,638 | 92 | 253.1 s |
+| P2 Observation Shaping | 12/21 (57.1%) | 12/21 (57.1%) | 5/7 (71.4%) | 8,532 | 168 | 489,174 | 15,495 | 160 | 368.2 s |
+| P3 approved baseline (`token_threshold=7500`, context limit 8000) | 17/21 (81.0%) | 17/21 (81.0%) | 7/7 (100%) | 11,603 | 120 | 394,045 | 15,811 | 124 | 369.4 s |
 
 The success column counts successful task-runs out of 21. **pass@1** is the
-number of the seven questions passed in run 1; **pass@3** is the number passed
-at least once across runs 1–3. Peak context size is the maximum
+success rate averaged over the three runs (successful task-runs out of 21);
+**pass@3** is the share of questions solved in at least one of the three runs
+(questions out of 7), so the gap between them shows how much a policy's result
+depends on the run. Peak context size is the maximum
 `peak_context_tokens` across the 21 task-runs; Number of steps is their sum.
 These are direct calculations from each aggregate JSON's per-question rows.
 
