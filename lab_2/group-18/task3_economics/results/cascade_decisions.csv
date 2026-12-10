@@ -1,0 +1,13 @@
+run,task_id,feedback,first_visible_gate,escalated,first_external_success,final_external_success,weak_attempt_model_usd
+1,bench01_to_str_none,failing-test,accepted_by_visible_gate,False,True,True,0.0035295
+1,bench02_validation_index,failing-test,accepted_by_visible_gate,False,True,True,0.00245805
+1,bench03_negative_amounts,issue-only,no_src_change,True,False,True,0.00328395
+1,bench06_csv_delimiter,issue-only,accepted_by_visible_gate,False,True,True,0.00152835
+1,bench07_parse_loose,issue-only,accepted_by_visible_gate,False,True,True,0.00120615
+1,bench09_project_root,misleading,accepted_by_visible_gate,False,True,True,0.00333885
+2,bench01_to_str_none,failing-test,accepted_by_visible_gate,False,True,True,0.0015344999999999998
+2,bench02_validation_index,failing-test,stop_max_steps,True,False,True,0.005937899999999999
+2,bench03_negative_amounts,issue-only,no_src_change,True,False,True,0.00397215
+2,bench06_csv_delimiter,issue-only,accepted_by_visible_gate,False,True,True,0.0014142
+2,bench07_parse_loose,issue-only,accepted_by_visible_gate,False,True,True,0.0011091
+2,bench09_project_root,misleading,accepted_by_visible_gate,False,True,True,0.0014870999999999999

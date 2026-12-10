@@ -1,0 +1,28 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Fixed negative money handling in `src/lumen/util/money.py`: parsing now applies the input sign to the full amount, including cents-only refunds, and formatting derives euros and cents from the absolute value before adding the sign. `./run_checks.sh` passes (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 21.01,
+  "peak_context_tokens": 4386,
+  "prompt_tokens": 25447,
+  "completion_tokens": 1383,
+  "cached_prompt_tokens": 20580,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 11,
+  "tool_errors": 2,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 1,
+  "model": "openai.gpt-6-luna",
+  "success": true,
+  "visible_gate": null,
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 21.959693372999993
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed CsvSource delimiter selection: an explicitly provided delimiter is now used, while None falls back to the configured delimiter. Verified with `bash run_checks.sh` (90 passed, lint clean).",
+  "wall_clock_s": 10.43,
+  "peak_context_tokens": 4181,
+  "prompt_tokens": 16357,
+  "completion_tokens": 398,
+  "cached_prompt_tokens": 11760,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 1,
+  "model": "openai.gpt-6-luna",
+  "success": true,
+  "visible_gate": null,
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 11.364400157999967
+}

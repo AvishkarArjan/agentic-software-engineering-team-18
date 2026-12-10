@@ -1,0 +1,28 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed validate_all's missing-fields errors to use the record index consistently with the existing validation convention and expected behavior. The root cause was reporting index + 1 for missing fields, shifting error records by one. Ran ./run_checks.sh successfully: 90 passed, 2 deselected; lint passed.",
+  "wall_clock_s": 17.26,
+  "peak_context_tokens": 13810,
+  "prompt_tokens": 86742,
+  "completion_tokens": 1155,
+  "cached_prompt_tokens": 72653,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 2,
+  "model": "openai.gpt-6-luna",
+  "success": true,
+  "visible_gate": null,
+  "retained_messages_at_start": 34,
+  "attempt_wall_s": 18.15481834899998
+}

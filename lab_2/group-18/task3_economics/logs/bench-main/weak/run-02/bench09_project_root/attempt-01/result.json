@@ -1,0 +1,28 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "The issue was resolved by changing the reference from 'pyproject.toml' to 'project.toml' in src/lumen/core/config.py. All tests passed successfully.",
+  "wall_clock_s": 16.68,
+  "peak_context_tokens": 3825,
+  "prompt_tokens": 18171,
+  "completion_tokens": 455,
+  "cached_prompt_tokens": 13696,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 1,
+  "model": "openai.gpt-4o-mini",
+  "success": true,
+  "visible_gate": null,
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 17.605408968000006
+}

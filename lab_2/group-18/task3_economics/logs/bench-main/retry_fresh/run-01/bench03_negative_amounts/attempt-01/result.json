@@ -1,0 +1,28 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "The handling of refunds in the `ClipMaxAmount` and `ClipMinAmount` transforms was corrected by modifying their apply methods to allow negative values (refunds) to pass through without being clipped.",
+  "wall_clock_s": 36.25,
+  "peak_context_tokens": 7542,
+  "prompt_tokens": 42233,
+  "completion_tokens": 1364,
+  "cached_prompt_tokens": 34688,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 16,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true
+  },
+  "attempt": 1,
+  "model": "openai.gpt-4o-mini",
+  "success": false,
+  "visible_gate": null,
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 37.20838769599999
+}

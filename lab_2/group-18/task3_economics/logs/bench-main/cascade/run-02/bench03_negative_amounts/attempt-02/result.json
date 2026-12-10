@@ -1,0 +1,28 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the money helpers in `src/lumen/util/money.py`: `to_cents` now applies the sign to the complete parsed amount, and `format_cents` formats the absolute value with an explicit negative sign, including amounts between -1.00 and 0.00. `./run_checks.sh` passes (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 28.06,
+  "peak_context_tokens": 5902,
+  "prompt_tokens": 42929,
+  "completion_tokens": 2000,
+  "cached_prompt_tokens": 36461,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 15,
+  "tool_errors": 2,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 2,
+  "model": "openai.gpt-6-luna",
+  "success": true,
+  "visible_gate": null,
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 29.047717731000006
+}

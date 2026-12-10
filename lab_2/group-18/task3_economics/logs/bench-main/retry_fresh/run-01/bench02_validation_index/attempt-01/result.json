@@ -1,0 +1,28 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 16,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 29.0,
+  "peak_context_tokens": 4188,
+  "prompt_tokens": 41726,
+  "completion_tokens": 894,
+  "cached_prompt_tokens": 36480,
+  "calls": 16,
+  "cache_hits": 0,
+  "tool_calls": 16,
+  "tool_errors": 3,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false
+  },
+  "attempt": 1,
+  "model": "openai.gpt-4o-mini",
+  "success": false,
+  "visible_gate": null,
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 29.933385247999922
+}

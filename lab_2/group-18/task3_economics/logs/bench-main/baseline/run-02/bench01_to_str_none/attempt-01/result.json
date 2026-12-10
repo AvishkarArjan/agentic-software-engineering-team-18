@@ -1,0 +1,28 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_str` in `src/lumen/util/text.py` so `None` converts to an empty string while other values continue to use `str()`. Project checks passed: 90 tests passed, 2 slow tests deselected, and lint reported 0 problems.",
+  "wall_clock_s": 10.32,
+  "peak_context_tokens": 4683,
+  "prompt_tokens": 15655,
+  "completion_tokens": 402,
+  "cached_prompt_tokens": 10549,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 1,
+  "model": "openai.gpt-6-luna",
+  "success": true,
+  "visible_gate": null,
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 11.226395077000006
+}

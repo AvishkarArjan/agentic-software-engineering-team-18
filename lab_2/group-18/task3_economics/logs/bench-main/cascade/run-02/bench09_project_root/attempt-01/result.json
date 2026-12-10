@@ -1,0 +1,30 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": [
+    "The cause of the ConfigError was a hard-coded filename 'pyproject.toml' instead of 'project.toml'. This was fixed in src/lumen/core/config.py. The project's checks now pass successfully."
+  ],
+  "wall_clock_s": 11.6,
+  "peak_context_tokens": 3600,
+  "prompt_tokens": 13854,
+  "completion_tokens": 215,
+  "cached_prompt_tokens": 9600,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 1,
+  "model": "openai.gpt-4o-mini",
+  "success": true,
+  "visible_gate": "accepted_by_visible_gate",
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 13.002837043
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 16,
+  "stop_reason": "submitted",
+  "submitted": "The issues with negative amounts were fixed in the money helpers to handle refunds correctly. Specific changes include: \n1. Updated `filter_eq_amount.py` to ensure comparison works when the field might not exist.\n2. Updated `filter_gt_amount.py` to ensure comparisons default to zero.\n3. Adjusted `tag_amount.py` to include amounts correctly when tagging.\n4. Updated `scale_amount.py` to keep negative amounts intact rather than scaling them.",
+  "wall_clock_s": 26.83,
+  "peak_context_tokens": 5866,
+  "prompt_tokens": 60917,
+  "completion_tokens": 843,
+  "cached_prompt_tokens": 54016,
+  "calls": 16,
+  "cache_hits": 0,
+  "tool_calls": 19,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true
+  },
+  "attempt": 1,
+  "model": "openai.gpt-4o-mini",
+  "success": false,
+  "visible_gate": null,
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 27.786785570000006
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed the configuration error by changing the file check from 'pyproject.toml' to 'project.toml' in src/lumen/core/config.py."
+  ],
+  "wall_clock_s": 17.69,
+  "peak_context_tokens": 4185,
+  "prompt_tokens": 35023,
+  "completion_tokens": 569,
+  "cached_prompt_tokens": 30080,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 1,
+  "model": "openai.gpt-4o-mini",
+  "success": true,
+  "visible_gate": "accepted_by_visible_gate",
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 19.152892040999973
+}

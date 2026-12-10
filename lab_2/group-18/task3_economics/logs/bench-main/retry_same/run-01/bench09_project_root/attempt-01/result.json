@@ -1,0 +1,30 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed the path from 'pyproject.toml' to 'project.toml' in src/lumen/core/config.py to address the ConfigError. All project checks passed."
+  ],
+  "wall_clock_s": 9.64,
+  "peak_context_tokens": 4292,
+  "prompt_tokens": 24689,
+  "completion_tokens": 265,
+  "cached_prompt_tokens": 19840,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 1,
+  "model": "openai.gpt-4o-mini",
+  "success": true,
+  "visible_gate": null,
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 10.53742061700001
+}

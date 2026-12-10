@@ -1,0 +1,28 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `parse_loose` in `src/lumen/util/dates.py` to pass the German date components to `date()` in year-month-day constructor order. Project checks pass: 90 tests passed, 2 deselected, and lint reports no problems.",
+  "wall_clock_s": 8.59,
+  "peak_context_tokens": 2953,
+  "prompt_tokens": 12545,
+  "completion_tokens": 298,
+  "cached_prompt_tokens": 9227,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 1,
+  "model": "openai.gpt-6-luna",
+  "success": true,
+  "visible_gate": null,
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 9.49989375300001
+}

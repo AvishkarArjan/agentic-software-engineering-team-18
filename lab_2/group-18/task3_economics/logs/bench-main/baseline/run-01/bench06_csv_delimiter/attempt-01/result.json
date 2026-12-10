@@ -1,0 +1,28 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `CsvSource` to use an explicitly provided delimiter, falling back to the project configuration only when `delimiter` is `None`. The previous truthy expression instead selected the configured delimiter for any non-empty explicit argument.\n\nChecks: `bash run_checks.sh` passed (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 16.64,
+  "peak_context_tokens": 5776,
+  "prompt_tokens": 32442,
+  "completion_tokens": 909,
+  "cached_prompt_tokens": 26119,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 16,
+  "tool_errors": 1,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 1,
+  "model": "openai.gpt-6-luna",
+  "success": true,
+  "visible_gate": null,
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 17.512554768999962
+}

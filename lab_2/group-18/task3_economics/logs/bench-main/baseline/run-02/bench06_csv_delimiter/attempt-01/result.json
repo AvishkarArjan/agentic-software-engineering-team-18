@@ -1,0 +1,28 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `CsvSource` delimiter selection in `src/lumen/io_/csv_source.py`: explicit delimiter arguments are now used, and the project configuration is consulted only when `delimiter` is `None`. Verified with `./run_checks.sh` (90 passed, lint clean).",
+  "wall_clock_s": 19.28,
+  "peak_context_tokens": 5236,
+  "prompt_tokens": 29551,
+  "completion_tokens": 707,
+  "cached_prompt_tokens": 23806,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 1,
+  "model": "openai.gpt-6-luna",
+  "success": true,
+  "visible_gate": null,
+  "retained_messages_at_start": 0,
+  "attempt_wall_s": 20.18018551100002
+}

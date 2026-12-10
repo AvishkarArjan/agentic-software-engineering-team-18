@@ -1,0 +1,28 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Corrected negative handling in `src/lumen/util/money.py`: `to_cents` now applies the sign to the full amount, including the fractional cents, and `format_cents` uses an explicit sign with absolute magnitude so values such as -50 cents print as `-0,50`. Verified with `pytest` (92 passed).",
+  "wall_clock_s": 18.1,
+  "peak_context_tokens": 9091,
+  "prompt_tokens": 47783,
+  "completion_tokens": 814,
+  "cached_prompt_tokens": 38704,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true
+  },
+  "attempt": 2,
+  "model": "openai.gpt-6-luna",
+  "success": true,
+  "visible_gate": null,
+  "retained_messages_at_start": 28,
+  "attempt_wall_s": 18.984754462000012
+}
