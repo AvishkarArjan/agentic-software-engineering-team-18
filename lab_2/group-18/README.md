@@ -12,8 +12,7 @@ Agentic Software Engineering · WS 2026/27 · Paderborn University
 | Parsa Zahedi | 4107873 |
 | Avishkar Arjan | 4108203 |
 
-This folder contains the group's **Task 1 – Context policies** and **Task 4 – Agent types
-(optional bonus task)** work. Tasks 2–3 are maintained in the group's other working copies.
+This folder contains the group's **Task 1 – Context policies**, **Task 2 – Long-term memory**, and **Task 4 – Agent types (optional bonus task)** work. Task 3 is maintained in the group's other working copy.
 
 ## Setup
 
@@ -219,6 +218,30 @@ The original experiment commands and policy options are recorded in the aggregat
 JSON `config` fields. The P1 and P2 commands are also documented in
 `task1_short_term/README.md`; the approved P3 command and options are recorded there.
 
+## Task 2 — long-term memory (M0–M2)
+
+The implementation compares M0 (no persistent memory), M1
+(deterministic long-term memory), and M2 (model-mediated
+long-term memory) across six sequential tasks with two
+independent runs per configuration using
+`openai.gpt-6-luna`.
+
+An additional guarded M1 configuration evaluates a
+source-based mitigation against memory poisoning.
+The evaluation compares task success, agent steps,
+token consumption, memory growth, repository convention
+changes, and memory poisoning.
+
+All four configurations achieved 10/12 successful
+task-runs, with M1 recording approximately 24.1%
+lower token consumption than M0.
+
+The implementation, experimental logs, memory dumps,
+results, learning curves, and reproduction instructions
+are available in `task2_long_term/`. Further details
+and analysis are documented in
+[Task 2 README](task2_long_term/README.md).
+
 ## Task 4 — same task, different loops (bench suite)
 
 Three configurations on the same tool layer, with the same step and token budget per task
@@ -283,6 +306,10 @@ Cost is computed from the billed token counts of each run × `pricing.json`
 | `tests/` | Focused P1, P2, and P3 policy tests; P0 is covered by a P0 regression test in the P1 test module |
 | `task1_short_term/results/` | P0–P3 aggregate JSON results, P0 report and runner log; this scoped Task 1 location is an integration decision modeled on Task 4, not a prescribed Task 1 path |
 | `task1_short_term/logs/` | Selected P0–P3 task-level `llm.jsonl` and `result.json` evidence; generated workspaces omitted; only P0 has a runner-level log (P1–P3 do not) |
+| `task2_long_term/` | Long-term memory implementation, controlled tests, analysis scripts and README |
+| `task2_long_term/results/` | Experimental JSON results, CSV measurements and learning curves |
+| `task2_long_term/logs/` | M0, M1, M2 and guarded M1 experimental logs; generated workspace copies omitted |
+| `task2_long_term/memory_dump/` | Final memory stores from M1, M2 and guarded M1 runs |
 | `task4_agent_types/loops.py` | the three loops (`code`) |
 | `task4_agent_types/evaluate.py` | results-table builder |
 | `task4_agent_types/results/` | `table.csv`, `table.md`, `ANALYSIS.md`, raw runner results in `raw/` |
