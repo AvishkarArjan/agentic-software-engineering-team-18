@@ -65,6 +65,24 @@ def long_trajectory(report, output):
     largest = cases[largest_index]
     delta = largest["tool_observations_tokens"] - cases[largest_index - 1]["tool_observations_tokens"]
     total_delta = largest["prompt_tokens"] - cases[largest_index - 1]["prompt_tokens"]
+    labels = {
+        "system": "System prompt",
+        "tool_schemas": "Tool schemas",
+        "memory_notes": "Memory and notes",
+        "tool_observations": "Tool observations",
+        "history": "Replayed history",
+        "output": "Output",
+    }
+    component_table = [
+        "| Component | Call 1 tokens | Final call tokens | Total tokens | Model cost (USD) |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for name in COMPONENTS:
+        component_table.append(
+            f"| {labels[name]} | {first[f'{name}_tokens']:,} | {last[f'{name}_tokens']:,} "
+            f"| {selected['component_tokens'][name]:,} | {selected['component_usd'][name]:.9f} |"
+        )
+    component_table = "\n".join(component_table)
     text = (
         "# Long trajectory\n\n"
         f"The P0 trajectory with the largest cumulative billed input was run {selected['run']}, "
@@ -73,6 +91,7 @@ def long_trajectory(report, output):
         f"Input totaled {sum(selected['component_tokens'][name] for name in INPUT):,} tokens "
         f"and output totaled {selected['component_tokens']['output']:,} tokens. "
         f"Its model cost was ${selected['model_usd']:.6f}.\n\n"
+        f"{component_table}\n\n"
         f"Input grew from {first['prompt_tokens']:,} billed tokens in call 1 to "
         f"{last['prompt_tokens']:,} in call {last['call']}. The observation share grew from "
         f"{first['tool_observations_tokens']:,} to {last['tool_observations_tokens']:,} "
@@ -84,7 +103,7 @@ def long_trajectory(report, output):
         f"The log contains {selected['cache']['refused_calls']} refused call(s). "
         "A refused request contributes no gateway usage. Its local context estimate remains in the source log.\n"
     )
-    (output / "long_trajectory.md").write_text(text, encoding="utf-8")
+    (output / "long_trajectory.md").write_text(text, encoding="utf-8", newline="\r\n")
 
 
 def paired_results(report, baseline, candidates):

@@ -351,7 +351,7 @@ def make_report(root, aggregate, pricing, review="final", allow_debug=False):
 
 def write_report(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\r\n")
 
 
 def write_csv(path, rows):

@@ -12,7 +12,7 @@ Agentic Software Engineering · WS 2026/27 · Paderborn University
 | Parsa Zahedi | 4107873 |
 | Avishkar Arjan | 4108203 |
 
-This folder contains the group's **Task 1 – Context policies**, **Task 2 – Long-term memory**, and **Task 4 – Agent types (optional bonus task)** work. Task 3 is maintained in the group's other working copy.
+This folder contains the group's **Task 1 – Context policies**, **Task 2 – Long-term memory**, **Task 3 – Economics**, and **Task 4 – Agent types (optional bonus task)** work.
 
 ## Setup
 
@@ -242,6 +242,16 @@ are available in `task2_long_term/`. Further details
 and analysis are documented in
 [Task 2 README](task2_long_term/README.md).
 
+## Task 3 — economics
+
+The [Task 3 README](task3_economics/README.md) documents how to reproduce the cost breakdown, routing and cascade comparisons, and retry measurements. Rebuild the results from the committed logs with Python 3.11 or newer from this directory.
+
+```bash
+python task3_economics/build_results.py --team . --bench task3_economics/logs/bench-main --output runs/task3-reproduced
+```
+
+See the [long trajectory breakdown](task3_economics/results/long_trajectory.md) and [production recommendation](task3_economics/recommendation.md).
+
 ## Task 4 — same task, different loops (bench suite)
 
 Three configurations on the same tool layer, with the same step and token budget per task
@@ -310,6 +320,7 @@ Cost is computed from the billed token counts of each run × `pricing.json`
 | `task2_long_term/results/` | Experimental JSON results, CSV measurements and learning curves |
 | `task2_long_term/logs/` | M0, M1, M2 and guarded M1 experimental logs; generated workspace copies omitted |
 | `task2_long_term/memory_dump/` | Final memory stores from M1, M2 and guarded M1 runs |
+| `task3_economics/` | Cost reporter, benchmark runner, aggregate and per-attempt logs, reproduced tables, and recommendation |
 | `task4_agent_types/loops.py` | the three loops (`code`) |
 | `task4_agent_types/evaluate.py` | results-table builder |
 | `task4_agent_types/results/` | `table.csv`, `table.md`, `ANALYSIS.md`, raw runner results in `raw/` |
