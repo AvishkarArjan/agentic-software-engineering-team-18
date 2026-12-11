@@ -16,6 +16,14 @@ EXPLORE = {
     "P3 compaction": "p3_compaction_7500_baseline_20261209",
 }
 SEQUENCE = ("M0", "M1", "M2", "M1_guarded")
+COMPONENT_LABELS = {
+    "system": "System prompt",
+    "tool_schemas": "Tool schemas",
+    "memory_notes": "Memory and notes",
+    "tool_observations": "Tool observations",
+    "history": "Replayed history",
+    "output": "Output",
+}
 
 
 def historical_reports(team, pricing):
@@ -40,22 +48,40 @@ def cost_row(suite, name, summary):
     }
 
 
+def call_row(selected, index, call):
+    return {
+        "call": index, "tag": call["tag"], "source": call["source"],
+        "task_id": selected["task_id"], "run": selected["run"], "log_path": call["log"],
+        "log_line": call["line"], "prompt_tokens": call["prompt_tokens"],
+        "completion_tokens": call["completion_tokens"], "cached_tokens": call["cached_tokens"],
+        "model_usd": call["model_usd"], "duration_s": call["duration_s"],
+        **{f"{name}_tokens": call["billed_tokens"][name] for name in COMPONENTS},
+        **{f"{name}_usd": call["component_usd"][name] for name in COMPONENTS},
+    }
+
+
+def component_growth_table(selected, first, last):
+    component_table = [
+        "| Component | Call 1 tokens | Final call tokens | Total tokens | Model cost (USD) |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for name in COMPONENTS:
+        component_table.append(
+            f"| {COMPONENT_LABELS[name]} | {first[f'{name}_tokens']:,} | {last[f'{name}_tokens']:,} "
+            f"| {selected['component_tokens'][name]:,} | {selected['component_usd'][name]:.9f} |"
+        )
+    return "\n".join(component_table)
+
+
 def long_trajectory(report, output):
     selected = max(
         report["trajectories"],
         key=lambda trajectory: sum(trajectory["component_tokens"][name] for name in INPUT),
     )
-    cases = []
-    for index, call in enumerate(selected["attempts"][0]["calls"], start=1):
-        cases.append({
-            "call": index, "tag": call["tag"], "source": call["source"],
-            "task_id": selected["task_id"], "run": selected["run"], "log_path": call["log"],
-            "log_line": call["line"], "prompt_tokens": call["prompt_tokens"],
-            "completion_tokens": call["completion_tokens"], "cached_tokens": call["cached_tokens"],
-            "model_usd": call["model_usd"], "duration_s": call["duration_s"],
-            **{f"{name}_tokens": call["billed_tokens"][name] for name in COMPONENTS},
-            **{f"{name}_usd": call["component_usd"][name] for name in COMPONENTS},
-        })
+    cases = [
+        call_row(selected, index, call)
+        for index, call in enumerate(selected["attempts"][0]["calls"], start=1)
+    ]
     write_csv(output / "long_trajectory_calls.csv", cases)
     first, last = cases[0], cases[-1]
     largest_index = max(
@@ -65,24 +91,6 @@ def long_trajectory(report, output):
     largest = cases[largest_index]
     delta = largest["tool_observations_tokens"] - cases[largest_index - 1]["tool_observations_tokens"]
     total_delta = largest["prompt_tokens"] - cases[largest_index - 1]["prompt_tokens"]
-    labels = {
-        "system": "System prompt",
-        "tool_schemas": "Tool schemas",
-        "memory_notes": "Memory and notes",
-        "tool_observations": "Tool observations",
-        "history": "Replayed history",
-        "output": "Output",
-    }
-    component_table = [
-        "| Component | Call 1 tokens | Final call tokens | Total tokens | Model cost (USD) |",
-        "|---|---:|---:|---:|---:|",
-    ]
-    for name in COMPONENTS:
-        component_table.append(
-            f"| {labels[name]} | {first[f'{name}_tokens']:,} | {last[f'{name}_tokens']:,} "
-            f"| {selected['component_tokens'][name]:,} | {selected['component_usd'][name]:.9f} |"
-        )
-    component_table = "\n".join(component_table)
     text = (
         "# Long trajectory\n\n"
         f"The P0 trajectory with the largest cumulative billed input was run {selected['run']}, "
@@ -91,7 +99,7 @@ def long_trajectory(report, output):
         f"Input totaled {sum(selected['component_tokens'][name] for name in INPUT):,} tokens "
         f"and output totaled {selected['component_tokens']['output']:,} tokens. "
         f"Its model cost was ${selected['model_usd']:.6f}.\n\n"
-        f"{component_table}\n\n"
+        f"{component_growth_table(selected, first, last)}\n\n"
         f"Input grew from {first['prompt_tokens']:,} billed tokens in call 1 to "
         f"{last['prompt_tokens']:,} in call {last['call']}. The observation share grew from "
         f"{first['tool_observations_tokens']:,} to {last['tool_observations_tokens']:,} "
@@ -104,6 +112,82 @@ def long_trajectory(report, output):
         "A refused request contributes no gateway usage. Its local context estimate remains in the source log.\n"
     )
     (output / "long_trajectory.md").write_text(text, encoding="utf-8", newline="\r\n")
+
+
+def bench_trajectory(report, output):
+    selected = max(
+        report["trajectories"],
+        key=lambda trajectory: sum(trajectory["component_tokens"][name] for name in INPUT),
+    )
+    cases = []
+    for attempt in selected["attempts"]:
+        for call in attempt["calls"]:
+            cases.append({
+                **call_row(selected, len(cases) + 1, call),
+                "attempt": attempt["attempt"],
+                "model": call["model"],
+            })
+    path = output / "long_trajectory_bench_calls.csv"
+    write_csv(path, cases)
+    first, last = cases[0], cases[-1]
+    peak = max(cases, key=lambda row: row["model_usd"])
+    largest_growth = max(
+        zip(cases, cases[1:]),
+        key=lambda pair: pair[1]["tool_observations_tokens"] - pair[0]["tool_observations_tokens"],
+        default=None,
+    )
+    sections = [
+        "# Highest-input Bench trajectory",
+        f"`{selected['arm']}`, `{selected['task_id']}`, run {selected['run']}, used "
+        f"{len(cases)} calls over {len(selected['attempts'])} attempts. "
+        f"The final success flag was `{str(selected['success']).lower()}`. "
+        f"It had the largest cumulative billed input in Bench at "
+        f"{sum(row['prompt_tokens'] for row in cases):,} tokens, including "
+        f"{sum(row['cached_tokens'] for row in cases):,} prefix-cached tokens. "
+        f"Model calls cost ${selected['model_usd']:.9f} at the course rates.",
+        component_growth_table(selected, first, last),
+    ]
+    if largest_growth:
+        before, after = largest_growth
+        growth = after["tool_observations_tokens"] - before["tool_observations_tokens"]
+        sections.append(
+            f"Tool observations grew most at call {after['call']}, with {growth:+,} allocated tokens. "
+            f"Total input grew from {first['prompt_tokens']:,} tokens in call 1 to "
+            f"{last['prompt_tokens']:,} in call {last['call']}."
+        )
+    sections.append(
+        f"Call {peak['call']} was the most expensive in this trajectory at ${peak['model_usd']:.9f}. "
+        f"Attempt {peak['attempt']} used `{peak['model']}` with {peak['prompt_tokens']:,} input tokens, "
+        f"including {peak['cached_tokens']:,} prefix-cached tokens. "
+        f"[Original call](../logs/bench-main/{peak['log_path']}#L{peak['log_line']}) · "
+        f"[Per-call component data]({path.name})"
+    )
+    (output / "long_trajectory_bench.md").write_text(
+        "\n\n".join(sections) + "\n", encoding="utf-8", newline="\r\n",
+    )
+
+
+def write_component_comparison(output, configs):
+    heading = "| Suite | Configuration | " + " | ".join(COMPONENT_LABELS.values()) + " |"
+    separator = "|---|---|" + "---:|" * len(COMPONENTS)
+    text = [
+        "# Component breakdown by configuration",
+        "",
+        "The input split allocates billed tokens across components using local token counts. "
+        "Model cost applies the course rates and the allocated prefix-cache discount.",
+    ]
+    for field, title, fmt in (
+        ("component_tokens", "Allocated tokens", ","),
+        ("component_usd", "Model cost in USD", ".9f"),
+    ):
+        text.extend(("", f"## {title}", "", heading, separator))
+        for config in configs:
+            parts = config["summary"][field]
+            values = " | ".join(format(parts[name], fmt) for name in COMPONENTS)
+            text.append(f"| {config['suite']} | {config['configuration']} | {values} |")
+    (output / "configuration_components.md").write_text(
+        "\n".join(text) + "\n", encoding="utf-8", newline="\r\n",
+    )
 
 
 def paired_results(report, baseline, candidates):
@@ -167,6 +251,8 @@ def write_bench(bench, pricing, output):
         }
         for row in report["trajectories"] if row["arm"] == "cascade"
     ])
+    bench_trajectory(report, output)
+    return report["arms"]
 
 
 def main():
@@ -204,7 +290,11 @@ def main():
     write_csv(args.output / "historical_trajectories.csv", trajectories)
     write_report(args.output / "historical_suite_costs.json", {"reference_commit": TEAM_SOURCE, "suites": sources})
     if args.bench:
-        write_bench(args.bench, pricing, args.output)
+        sources.extend(
+            {"suite": "bench", "configuration": label, "summary": summary}
+            for label, summary in write_bench(args.bench, pricing, args.output).items()
+        )
+    write_component_comparison(args.output, sources)
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ The live experiment `d3db2312e1d5` finished on 10 December 2026 with 72 trajecto
 | Grading criterion | Evidence |
 |---|---|
 | Reproducible accounting | [Commands to rebuild the results](#reproduce-the-bench-comparison), [cost reporter](cost_report.py), [bench logs and aggregate](logs/bench-main/) |
-| Component breakdown and four-term model | [Long trajectory breakdown](results/long_trajectory.md), [per-call data](results/long_trajectory_calls.csv), [worked cost breakdown](#cost-model-and-audit-parameters) |
+| Component breakdown and four-term model | [Per-configuration components](results/configuration_components.md), [Explore trajectory](results/long_trajectory.md), [Bench trajectory](results/long_trajectory_bench.md), [four cost terms by arm](#cost-model-and-audit-parameters) |
 | Two measured levers | [Routing and cascade results](#live-bench-results), [matched cases](results/matched_bench_cases.csv), [cascade decisions](results/cascade_decisions.csv) |
 | Retry experiment | [Same-context and fresh-context comparison](#retry-measurement) |
 | Recommendation and limitations | [Production recommendation](recommendation.md) |
@@ -17,7 +17,7 @@ The live experiment `d3db2312e1d5` finished on 10 December 2026 with 72 trajecto
 Run from the `group-18` directory. Python 3.11+ is sufficient for repricing.
 
 ```bash
-python task3_economics/build_results.py --team . --output task3_economics/results
+python task3_economics/build_results.py --team . --output runs/task3-archive-results
 ```
 
 The source logs and runner aggregates remain in `task1_short_term/` and `task2_long_term/` at Git commit `e731ccf428d4b319770edc0f391391e34f21aad1`. The Explore comparison measures three cost levers on the same seven questions: sliding-window replay, observation shaping and compaction. It uses the approved P3 7,500-token run and one completed set of three repetitions for each policy. The Sequence comparison uses two ordered six-task repetitions per memory configuration. All included archives use Luna with the disk response cache off. The archive comparison uses each suite's own baseline. Explore and Sequence solve different tasks.
@@ -37,7 +37,7 @@ The source logs and runner aggregates remain in `task1_short_term/` and `task2_l
 
 ## Reproduce the bench comparison
 
-To rebuild all ten result files from the committed logs, run from the `group-18` directory with Python 3.11 or newer. This command uses local files.
+To rebuild the result files from the committed logs, run from the `group-18` directory with Python 3.11 or newer. This command uses local files.
 
 ```bash
 python task3_economics/build_results.py --team . --bench task3_economics/logs/bench-main --output task3_economics/results
@@ -84,10 +84,12 @@ Routing chose 4o-mini on four cases. Its failure was the second `bench02_validat
 
 ## Retry measurement
 
-| Strategy | Solved on attempt 1 | Recovered on attempt 2 | Solved within 2 | Extra model + compute for retries | Model + compute per success |
-|---|---:|---:|---:|---:|---:|
-| Same context | 9/12 (75%) | 3/3 | 12/12 (100%) | $0.008869 | $0.004383 |
-| Fresh context | 9/12 (75%) | 3/3 | 12/12 (100%) | $0.009675 | $0.004657 |
+| Strategy | Solved on attempt 1 | Recovered on attempt 2 | Solved within 2 | Extra model cost for retries | Extra model + compute for retries | Model + compute per success |
+|---|---:|---:|---:|---:|---:|---:|
+| Same context | 9/12 (75%) | 3/3 | 12/12 (100%) | $0.006727 | $0.008869 | $0.004383 |
+| Fresh context | 9/12 (75%) | 3/3 | 12/12 (100%) | $0.006335 | $0.009675 | $0.004657 |
+
+Across the three second attempts per arm, same-context model spend was 6.2% higher, with 191,531 billed input tokens versus 131,978. Its retry-only model and compute cost was 8.3% lower because the recorded retries took 51.4 seconds in total versus 80.2 seconds. First-attempt and shared costs account for about three quarters of the full 5.9% gap. The retries followed different first-attempt outcomes, and this sample cannot establish how much of the difference came from retaining history. The [highest-input Bench trajectory](results/long_trajectory_bench.md) shows the prompt growth across the attempt boundary. Its first Luna call had 9,770 input tokens and zero prefix-cached tokens.
 
 Both strategies ran on the same six tasks with two repetitions. The external evaluator's combined hidden and public verdict triggered the second attempt. Only the same-context retry received conversation history and the current worktree from attempt one. Both retried both `bench03_negative_amounts` repetitions. Same-context retried the second `bench02_validation_index` repetition, and fresh-context retried the first. Same-context had 5.9% lower model-plus-compute cost per success, with a higher p95 of 77.76 s versus 63.37 s. The step cap stopped three fresh-context attempts and one same-context attempt. There were zero prompt-budget stops. The first `bench01_to_str_none` fresh-context case reached its step cap and passed the external checks, which accounts for 12 verified successes and 11 submissions in that arm. Reviewing every attempt adds $2.50 per success to both estimates. First-attempt variation across independent samples and only three recovery cases per arm limit what this tells us about retaining history.
 
@@ -100,15 +102,16 @@ Both strategies ran on the same six tasks with two repetitions. The external eva
 - **Human time.** Model one ten-minute review of the final attempt for every completed task. Add ten minutes of engineer rework for each final failure. Costs use the shared hourly rate. The human time figures are pricing assumptions. Review of intermediate attempts can be priced with `--review all`. `--review none` counts zero review minutes and retains final-failure rework.
 - **Denominators.** A completed case has a terminal external result, including a failure or a budget stop. Submitted and successful counts are tracked separately. Total spend on the arm, including failed cases and attempts, is divided by each denominator. Cost per success is empty when zero cases pass.
 
-The cascade illustrates how the four terms add up. The dollar amounts come from the [bench comparison](results/bench_comparison.csv).
+The table splits each arm's total into four additive terms in USD. The first two columns exclude work after attempt one. Shared setup and evaluation time outside the retry is included in infrastructure. [Bench comparison data](results/bench_comparison.csv)
 
-| Term | Cascade total across 12 completed cases |
-|---|---:|
-| First-attempt model calls at shared rates, net of caching | $0.030800 |
-| First-attempt and shared infrastructure, estimated from wall time | $0.012424 |
-| Additional model and estimated infrastructure cost for three retries | $0.008138 |
-| Estimated human review and rework | $120.000000 |
-| Total | $120.051362 |
+| Arm | First-attempt model net of caching | First-attempt and shared infrastructure | Additional model + compute for retries | Estimated review + rework | Total estimated |
+|---|---:|---:|---:|---:|---:|
+| Luna baseline | 0.015301 | 0.008151 | 0.000000 | 120.00 | 120.023452 |
+| 4o-mini | 0.024555 | 0.008076 | 0.000000 | 140.00 | 140.032631 |
+| Routing | 0.025595 | 0.009783 | 0.000000 | 130.00 | 130.035378 |
+| Cascade | 0.030800 | 0.012424 | 0.008138 | 120.00 | 120.051362 |
+| Same-context retry | 0.033861 | 0.009863 | 0.008869 | 120.00 | 120.052592 |
+| Fresh-context retry | 0.035901 | 0.010307 | 0.009675 | 120.00 | 120.055883 |
 
 The retry term is already included in the CSV's all-attempt model and infrastructure columns. The three first-attempt failures still contribute to total cost, and the 12 final successes give $10.004280 per success. Routing illustrates the two denominators with a final failure. Its $130.035378 total is $10.836281 per completed task across 12 cases and $11.821398 per success across 11 passes.
 
