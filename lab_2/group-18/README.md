@@ -69,6 +69,43 @@ depends on the run. Peak context size is the maximum
 `peak_context_tokens` across the 21 task-runs; Number of steps is their sum.
 These are direct calculations from each aggregate JSON's per-question rows.
 
+### Context budget breakdown (csv)
+
+`results/budget_breakdown.csv` splits one long trajectory's context into its
+components at the **first** and the **last** model call, as required by the lab
+sheet. The trajectory is picked automatically: the script takes the task with the
+highest `wall_clock_s` in the P0 completed run (run 3, `explore_unused_stages`,
+29.25 s).
+
+| Component | Start (step 1) | End (step 7) |
+|---|---:|---:|
+| system prompt | 133 | 133 |
+| task prompt | 63 | 63 |
+| tool schemas | 867 | 867 |
+| conversation history (assistant) | 0 | 241 |
+| tool observations | 0 | 6,232 |
+| scratchpad / notes | 0 | 0 |
+| **total** | **1,063** | **7,536** |
+
+Observations grow from 0 to 82% of the context — the transcript, not the
+instructions, is what eventually hits the 8,000-token limit. The trajectory wrote
+no notes, so the scratchpad row is 0 here. `results/budget_breakdown_p3.csv` is
+the same split for the approved P3 compaction baseline's longest trajectory
+(75.28 s, `explore_unused_stages`), where the scratchpad row is 266 tokens at the
+end because the summary is kept as a message.
+
+Reproduce both from the committed logs (no gateway needed):
+
+```bash
+python task1_short_term/budget_breakdown.py                    # -> results/budget_breakdown.csv
+python task1_short_term/budget_breakdown.py \
+  --root task1_short_term/logs/p3_compaction_7500_baseline_20261209 \
+  --out  task1_short_term/results/budget_breakdown_p3.csv
+```
+
+The numbers are the same ones already reported in
+`task1_short_term/results/P0_REPORT.md` ("Context-budget sample").
+
 ### Task 1 analysis
 
 #### A. Information loss in a P3 compaction
@@ -317,7 +354,7 @@ Cost is computed from the billed token counts of each run × `pricing.json`
 |---|---|
 | `task1_short_term/` | Task 1 P1–P3 policy modules, README, and checkpoints; P0 remains in the provided `mini_agent/policies.py` |
 | `tests/` | Focused P1, P2, and P3 policy tests; P0 is covered by a P0 regression test in the P1 test module |
-| `task1_short_term/results/` | P0–P3 aggregate JSON results, P0 report and runner log; this scoped Task 1 location is an integration decision modeled on Task 4, not a prescribed Task 1 path |
+| `task1_short_term/results/` | P0–P3 aggregate JSON results, `budget_breakdown.csv` / `budget_breakdown_p3.csv` (context-budget split, start vs. end of one long trajectory), P0 report and runner log; this scoped Task 1 location is an integration decision modeled on Task 4, not a prescribed Task 1 path |
 | `task1_short_term/logs/` | Selected P0–P3 task-level `llm.jsonl` and `result.json` evidence; generated workspaces omitted; only P0 has a runner-level log (P1–P3 do not) |
 | `task2_long_term/` | Long-term memory implementation, controlled tests, analysis scripts and README |
 | `task2_long_term/results/` | Experimental JSON results, CSV measurements and learning curves |

@@ -14,6 +14,26 @@ The completed P0, P1, and P2 runs and the approved P3 baseline each have 21
 aggregate rows (`finished: true`). P0 has a runner-level stdout/exit-code log;
 P1, P2, and P3 have aggregate and per-task records but no runner-level logs.
 
+## Context budget breakdown
+
+`budget_breakdown.py` reads the committed `llm.jsonl` call logs and writes the
+token split of one long trajectory (system prompt, task, tool schemas,
+conversation history, tool observations, scratchpad/notes) at the first and last
+model call:
+
+```bash
+# from the group-18 folder
+python task1_short_term/budget_breakdown.py                    # -> results/budget_breakdown.csv (P0)
+python task1_short_term/budget_breakdown.py \
+  --root task1_short_term/logs/p3_compaction_7500_baseline_20261209 \
+  --out  task1_short_term/results/budget_breakdown_p3.csv      # -> results/budget_breakdown_p3.csv (P3)
+```
+
+The trajectory is selected as the highest `wall_clock_s` in `result.json` under
+the given root, so the choice is reproducible (P0: run 3 `explore_unused_stages`,
+29.25 s, 1,063 → 7,536 tokens; it reproduces the numbers in
+`results/P0_REPORT.md`). The script only parses logs — no gateway calls.
+
 ## P1 — Sliding Window
 
 `SlidingWindow` is registered as `sliding_window` when this module is loaded by
