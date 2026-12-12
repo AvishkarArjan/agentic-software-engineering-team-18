@@ -1,1 +1,0 @@
-Updated the 'flatten_record' function in 'src/lumen/util/legacy.py' to manage potential None records and return an empty dictionary instead. However, after running tests, the same error persists, indicating that further investigation into upstream transformations is needed.

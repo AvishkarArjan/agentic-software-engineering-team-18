@@ -1,1 +1,0 @@
-The function validate_all in src/lumen/validation/rules.py validates records and collects error messages about missing fields. The error messages report the wrong record numbers (index + 1) for missing fields, which should report the correct record index based on 0-based indexing.

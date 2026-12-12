@@ -261,7 +261,7 @@ Three configurations on the same tool layer, with the same step and token budget
 |---|---|
 | `react_thought` | **A – ReAct**: thought → action → observation; the thought is a required argument on every tool call (the provided baseline hides the model's reasoning, so it is closer to act-only) |
 | `act_only` | **Ablation**: the same loop with the visible reasoning deleted (the argument is optional and the prompt forbids it). It removes the forced visible thought; it cannot remove the hidden reasoning of a model like `openai.gpt-6-luna` |
-| `reflexion` | **B – Reflexion**: up to 3 attempts × 10 steps. Whether an attempt failed is decided by the project's own checks (`./run_checks.sh`, executed through the agent's own tool — a test result, not a model opinion). The self-critique of a failed attempt is kept for the next attempt (injected into its system prompt). The hidden tests are never visible to the agent or to any loop |
+| `reflexion` | **B – Reflexion**: up to 3 attempts × 10 steps, sharing one budget. Whether an attempt failed is decided by **two grounded signals, both executable by the agent itself**: the project's own checks (`./run_checks.sh`) **and** the agent's own `repro.py`. The checks alone are not enough — six of the ten bench tasks are *issue-only*, where the project's tests pass before **and** after the fix, so a wrong fix would otherwise count as success. `repro.py` must fail on the buggy code and pass after the fix; it survives the workspace rollback between attempts. The self-critique of a failed attempt is kept for the next attempt (injected into its system prompt). The hidden tests are never visible to the agent or to any loop |
 
 ### Debug (free, no gateway needed)
 
@@ -270,38 +270,38 @@ Three configurations on the same tool layer, with the same step and token budget
     --extra-modules task4_agent_types/loops.py
 ```
 
-### Measured runs
+### Measured runs — one command
 
 ```bash
-# Main comparison: the weak model, so the loops have failures to differ on. 2 runs, cache off.
-.venv/bin/python -m mini_agent.runner bench --loop react_thought --model openai.gpt-4o-mini --runs 2 \
-    --cache-mode off --extra-modules task4_agent_types/loops.py \
-    --out task4_agent_types/results/raw/bench_react_thought_4o-mini.json
-.venv/bin/python -m mini_agent.runner bench --loop act_only --model openai.gpt-4o-mini --runs 2 \
-    --cache-mode off --extra-modules task4_agent_types/loops.py \
-    --out task4_agent_types/results/raw/bench_act_only_4o-mini.json
-.venv/bin/python -m mini_agent.runner bench --loop reflexion --model openai.gpt-4o-mini --runs 2 \
-    --cache-mode off --loop-options '{"attempts": 3}' --extra-modules task4_agent_types/loops.py \
-    --out task4_agent_types/results/raw/bench_reflexion_4o-mini.json
+bash -ic 'task4_agent_types/run_all.sh'
+```
 
-# luna comparison: 2 runs per loop (luna solves almost every bench task; the loops differ on 4o-mini).
-# Run 2 is a second invocation with a distinct cache salt, so it is a real run, not a replay:
-#   ... the same command plus --cache-salt run2 --out task4_agent_types/results/raw/bench_<loop>_luna_run2.json
-.venv/bin/python -m mini_agent.runner bench --loop react_thought --runs 1 --cache-mode off \
-    --extra-modules task4_agent_types/loops.py \
-    --out task4_agent_types/results/raw/bench_react_thought_luna.json
-.venv/bin/python -m mini_agent.runner bench --loop act_only --runs 1 --cache-mode off \
-    --extra-modules task4_agent_types/loops.py \
-    --out task4_agent_types/results/raw/bench_act_only_luna.json
-.venv/bin/python -m mini_agent.runner bench --loop reflexion --runs 1 --cache-mode off \
-    --loop-options '{"attempts": 3}' --extra-modules task4_agent_types/loops.py \
-    --out task4_agent_types/results/raw/bench_reflexion_luna.json
+It runs the whole measurement and builds the table. 90 task-runs in 6 parallel processes,
+cache off, logs under `task4_agent_types/logs/`, raw rows under `task4_agent_types/results/raw/`:
+
+| model | runs per loop | why |
+|---|---|---|
+| `openai.gpt-4o-mini` | **3** | the main comparison — the weak model is where the loops have failures to differ on; 3 runs give a per-run spread to compare the differences against |
+| `openai.gpt-6-luna` | **2** | the ceiling — luna solves almost every bench task, so the loops only differ on 4o-mini |
+
+Wall clock ≈ 1–1.5 h, cost ≈ $0.60. Single configurations can be run by hand, e.g.
+
+```bash
+.venv/bin/python -m mini_agent.runner bench --loop reflexion --model openai.gpt-4o-mini --runs 3 \
+    --cache-mode off --extra-modules task4_agent_types/loops.py \
+    --run-dir task4_agent_types/logs \
+    --out task4_agent_types/results/raw/bench_reflexion_4o-mini.json
 ```
 
 ### Table and analysis
 
 ```bash
-.venv/bin/python task4_agent_types/evaluate.py   # writes task4_agent_types/results/table.{csv,md}
+.venv/bin/python task4_agent_types/evaluate.py
+#   results/table.md, table.csv   – one row per model × loop: success rate (+ spread between runs),
+#                                   steps, tokens, wall-clock, cost per task and per successful task,
+#                                   success split by feedback type, reflexion attempt statistics
+#   results/per_task.csv          – one row per task × model × loop, the tasks that actually separate
+#                                   the loops; the feedback column comes straight from tasks.json
 ```
 
 Cost is computed from the billed token counts of each run × `pricing.json`
@@ -323,7 +323,7 @@ Cost is computed from the billed token counts of each run × `pricing.json`
 | `task3_economics/` | Cost reporter, benchmark runner, aggregate and per-attempt logs, reproduced tables, and recommendation |
 | `task4_agent_types/loops.py` | the three loops (`code`) |
 | `task4_agent_types/evaluate.py` | results-table builder |
-| `task4_agent_types/results/` | `table.csv`, `table.md`, `ANALYSIS.md`, raw runner results in `raw/` |
+| `task4_agent_types/results/` | `table.csv`, `table.md`, `per_task.csv`, `ANALYSIS.md`, raw runner results in `raw/` |
 | `task4_agent_types/logs/` | the run directories (`llm.jsonl`, `result.json`, `notes.md`) the numbers are based on; workspace copies are recreated fresh by the runner and are not submitted |
 | `mini_agent/`, `common/`, `environment/`, … | the provided material, unchanged, so the folder runs as-is |
 

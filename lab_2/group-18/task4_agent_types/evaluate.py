@@ -3,7 +3,7 @@
     python task4_agent_types/evaluate.py [path/to/results.json ...]
 
 Default input: task4_agent_types/results/raw/*.json (the measured runs; fake-model rows are
-skipped: they are not measurements). Writes task4_agent_types/results/table.csv and table.md.
+skipped: they are not measurements). Writes results/table.csv, table.md and per_task.csv.
 
 Cost per pricing.json ("what the UPB gateway bills"), from the billed token counts in the rows:
     (prompt - cached) * input_per_1m + cached * cached_input_per_1m + completion * output_per_1m
@@ -16,7 +16,7 @@ import json
 import sys
 from collections import defaultdict
 from pathlib import Path
-from statistics import mean
+from statistics import mean, pstdev
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -25,10 +25,11 @@ PRICES["default"] = PRICES["openai.gpt-6-luna"]  # rows record "default" when --
 FEEDBACK = {t["id"]: t["feedback"] for t in json.loads(
     (ROOT / "environment/suites/bench/tasks.json").read_text(encoding="utf-8"))}
 
-COLUMNS = ["model", "loop", "runs", "n", "success_rate", "mean_steps", "mean_tokens", "mean_wall_s",
-           "cost_usd_total", "cost_per_task", "cost_per_success",
+COLUMNS = ["model", "loop", "runs", "n", "success_rate", "success_rate_sd", "mean_steps", "mean_tokens",
+           "mean_wall_s", "cost_usd_total", "cost_per_task", "cost_per_success",
            "success_rate_failing_test", "success_rate_issue_only", "success_rate_misleading",
-           "refl_solved_attempt2plus", "refl_attempt1_max_steps", "refl_attempt1_submitted_failed"]
+           "refl_solved_attempt2plus", "refl_attempt1_max_steps", "refl_attempt1_submitted_failed",
+           "refl_repro_missing"]
 
 
 def row_cost(row: dict) -> float:
@@ -40,14 +41,29 @@ def row_cost(row: dict) -> float:
             + completion * price["output_per_1m"]) / 1e6
 
 
-def aggregate(rows: list[dict], runs: int) -> dict:
-    successes = [r for r in rows if r.get("success")]
+def rate(rows: list[dict]) -> float:
+    return round(sum(1 for r in rows if r.get("success")) / len(rows), 3) if rows else 0.0
+
+
+def aggregate(group: list[dict], runs: int) -> dict:
+    successes = [r for r in group if r.get("success")]
     by_feedback: dict[str, list] = defaultdict(list)
-    for row in rows:
+    for row in group:
         by_feedback[FEEDBACK.get(row["task_id"], "?")].append(row)
-    solved_late = budget_exhausted = rework = 0
-    for row in rows:
+
+    # Per-run success rates: the spread between runs is the noise a difference has to beat.
+    per_run: dict[int, list] = defaultdict(list)
+    for row in group:
+        per_run[row.get("run", 1)].append(bool(row.get("success")))
+    run_rates = [sum(v) / len(v) for v in per_run.values() if v]
+
+    solved_late = budget_exhausted = rework = repro_missing = 0
+    for row in group:
         attempts = (row.get("policy_stats") or {}).get("attempts") or []
+        if not attempts:
+            continue
+        if any(a.get("repro_exit_code") is None for a in attempts):
+            repro_missing += 1
         first_ok = next((a for a in attempts if a.get("grounded_ok")), None)
         if first_ok and first_ok["attempt"] >= 2:
             solved_late += 1
@@ -56,62 +72,87 @@ def aggregate(rows: list[dict], runs: int) -> dict:
                 budget_exhausted += 1
             elif first.get("stop_reason") == "submitted":    # attempt 1 submitted, checks failed
                 rework += 1
-    cost = sum(row_cost(r) for r in rows)
-    stats = {
+
+    cost = sum(row_cost(r) for r in group)
+    return {
+        "model": group[0].get("model", "default"),
+        "loop": group[0]["loop"],
         "runs": runs,
-        "n": len(rows),
-        "success_rate": round(len(successes) / len(rows), 3) if rows else 0.0,
-        "mean_steps": round(mean(r.get("steps", 0) for r in rows), 1) if rows else 0.0,
-        "mean_tokens": round(mean(r.get("prompt_tokens", 0) + r.get("completion_tokens", 0)
-                                  for r in rows)) if rows else 0,
-        "mean_wall_s": round(mean(r.get("wall_clock_s", 0) for r in rows), 1) if rows else 0.0,
+        "n": len(group),
+        "success_rate": rate(group),
+        "success_rate_sd": round(pstdev(run_rates), 3) if len(run_rates) > 1 else 0.0,
+        "mean_steps": round(mean(r.get("steps", 0) for r in group), 1),
+        "mean_tokens": round(mean((r.get("prompt_tokens", 0) + r.get("completion_tokens", 0))
+                                  for r in group)),
+        "mean_wall_s": round(mean(r.get("wall_clock_s", 0) for r in group), 1),
         "cost_usd_total": round(cost, 4),
-        "cost_per_task": round(cost / len(rows), 4) if rows else 0.0,
+        "cost_per_task": round(cost / len(group), 4) if group else 0.0,
         "cost_per_success": round(cost / len(successes), 4) if successes else None,
+        "success_rate_failing_test": rate(by_feedback["failing-test"]),
+        "success_rate_issue_only": rate(by_feedback["issue-only"]),
+        "success_rate_misleading": rate(by_feedback["misleading"]),
         "refl_solved_attempt2plus": solved_late,
         "refl_attempt1_max_steps": budget_exhausted,
         "refl_attempt1_submitted_failed": rework,
+        "refl_repro_missing": repro_missing,
     }
-    for column, feedback in [("success_rate_failing_test", "failing-test"),
-                             ("success_rate_issue_only", "issue-only"),
-                             ("success_rate_misleading", "misleading")]:
-        subset = by_feedback.get(feedback, [])
-        stats[column] = (round(mean(1 if r.get("success") else 0 for r in subset), 2)
-                         if subset else None)
-    return stats
 
 
-def main(argv: list[str]) -> None:
-    paths = argv[1:] or sorted(glob.glob(str(HERE / "results/raw/*.json")))
+def main(argv: list[str]) -> int:
+    paths = argv or sorted(glob.glob(str(HERE / "results" / "raw" / "*.json")))
+    if not paths:
+        print("no results files"); return 1
+
     groups: dict[tuple[str, str], list[dict]] = defaultdict(list)
-    run_ids: dict[tuple[str, str], set] = defaultdict(set)  # (file, run index) = one invocation
+    run_count: dict[tuple[str, str], set] = defaultdict(set)
     skipped = 0
     for path in paths:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         for row in data.get("rows", []):
-            if row.get("model") == "fake":
-                skipped += 1  # fake numbers are not measurements
+            if row.get("model") == "fake" or data.get("config", {}).get("model") == "fake":
+                skipped += 1
                 continue
-            key = (row.get("model", "?"), row.get("loop", "?"))
+            key = (row.get("model", "default"), row["loop"])
             groups[key].append(row)
-            run_ids[key].add((path, row.get("run")))
-    table = [{**{"model": model, "loop": loop}, **aggregate(rows, len(run_ids[(model, loop)]))}
-             for (model, loop), rows in sorted(groups.items())]
-    (HERE / "results").mkdir(exist_ok=True)
-    with (HERE / "results/table.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=COLUMNS)
+            run_count[key].add(row.get("run", 1))
+
+    stats = [aggregate(rows, len(run_count[key])) for key, rows in sorted(groups.items())]
+
+    out_dir = HERE / "results"
+    out_dir.mkdir(exist_ok=True)
+    with (out_dir / "table.csv").open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=COLUMNS)
         writer.writeheader()
-        writer.writerows(table)
+        writer.writerows(stats)
+
     lines = ["| " + " | ".join(COLUMNS) + " |",
              "|" + "|".join("---" for _ in COLUMNS) + "|"]
-    lines += ["| " + " | ".join("" if row[c] is None else str(row[c]) for c in COLUMNS) + " |"
-              for row in table]
-    (HERE / "results/table.md").write_text("\n".join(lines)
-                                           + f"\n\n{skipped} fake-model rows skipped (not measurements).\n",
-                                           encoding="utf-8")
-    print(f"{len(table)} configurations from {len(paths)} file(s), {skipped} fake rows skipped "
-          f"-> results/table.csv, results/table.md")
+    for stat in stats:
+        lines.append("| " + " | ".join(str(stat[c]) for c in COLUMNS) + " |")
+    lines.append("")
+    lines.append(f"{skipped} fake-model rows skipped (not measurements).")
+    (out_dir / "table.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Per-task matrix: which tasks actually separate the loops.
+    tasks = sorted({r["task_id"] for rows in groups.values() for r in rows})
+    models = sorted({m for m, _ in groups})
+    with (out_dir / "per_task.csv").open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["task_id", "feedback", "model", "loop", "runs", "successes", "success_rate"])
+        for task in tasks:
+            for model in models:
+                for loop in sorted({l for m, l in groups if m == model}):
+                    rows = [r for r in groups[(model, loop)] if r["task_id"] == task]
+                    if not rows:
+                        continue
+                    ok = sum(1 for r in rows if r.get("success"))
+                    writer.writerow([task, FEEDBACK.get(task, "?"), model, loop, len(rows), ok,
+                                     round(ok / len(rows), 3)])
+
+    print((out_dir / "table.md").read_text(encoding="utf-8"))
+    print(f"wrote {out_dir/'table.csv'}, {out_dir/'per_task.csv'}")
+    return 0
 
 
 if __name__ == "__main__":
-    main(sys.argv)
+    raise SystemExit(main(sys.argv[1:]))
