@@ -4,9 +4,10 @@
 #   bash -ic 'task4_agent_types/run_all.sh'
 #
 # Needs the UPB AI Gateway key (UPB_AI_GATEWAY_KEY) and the university VPN.
-# 3 loops x 10 bench tasks: 4o-mini x 3 runs, luna x 2 runs = 90 task-runs,
-# launched in 6 parallel processes. Wall clock ≈ 1–1.5 h on a healthy gateway
-# (the slowest single process is reflexion on 4o-mini, ~55 min), cost ≈ $0.60.
+# 3 loops x 10 bench tasks: 4o-mini x 3 runs (90) + luna x 2 runs (60) = 150 task-runs,
+# launched in 6 parallel processes. Wall clock ≈ 1 h on a healthy gateway
+# (wave 1 ≈ 33 min, wave 2 ≈ 28 min; reflexion sets the pace at ~60-85 s/task),
+# cost ≈ $0.50.
 # Then it builds results/table.{csv,md} and results/per_task.csv.
 set -euo pipefail
 
@@ -32,7 +33,8 @@ for loop in "${LOOPS[@]}"; do
     --out "$RAW/bench_${loop}_4o-mini.json" &
   pids+=($!)
 done
-wait "${pids[@]}"
+status=0; wait "${pids[@]}" || status=$?
+[[ $status -ne 0 ]] && echo "!! wave 1 had a failed process (exit $status) – continuing anyway" >&2
 pids=()
 
 echo "== wave 2/2: openai.gpt-6-luna, 2 runs per loop (the ceiling)"
@@ -44,7 +46,8 @@ for loop in "${LOOPS[@]}"; do
     --out "$RAW/bench_${loop}_luna.json" &
   pids+=($!)
 done
-wait "${pids[@]}"
+status=0; wait "${pids[@]}" || status=$?
+[[ $status -ne 0 ]] && echo "!! wave 2 had a failed process (exit $status)" >&2
 
 echo "== building the results table"
 "$PY" task4_agent_types/evaluate.py

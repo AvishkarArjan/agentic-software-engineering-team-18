@@ -1,0 +1,24 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `project_root()` in `src/lumen/core/config.py` to look for `project.toml` instead of `pyproject.toml`. Validation's `get_config()` now finds the configuration file at the repository root.\n\nVerification: `./run_checks.sh` passed (90 passed, 2 deselected; lint: 0 problems).",
+  "wall_clock_s": 16.63,
+  "peak_context_tokens": 6171,
+  "prompt_tokens": 28255,
+  "completion_tokens": 1069,
+  "cached_prompt_tokens": 21411,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.38s\n"
+  },
+  "success": true
+}

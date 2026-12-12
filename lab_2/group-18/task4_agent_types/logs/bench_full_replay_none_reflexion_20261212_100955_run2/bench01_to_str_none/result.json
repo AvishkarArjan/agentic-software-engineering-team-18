@@ -1,0 +1,37 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Updated `src/lumen/util/text.py` so `to_str(None)` returns an empty string, as its documented contract requires. This also prevents the `to_text` transforms from writing `'None'` for empty values.\n\nVerification: `python repro.py` passes; `./run_checks.sh` passes (90 tests passed, 2 deselected, lint clean).",
+  "wall_clock_s": 19.44,
+  "peak_context_tokens": 6125,
+  "prompt_tokens": 40608,
+  "completion_tokens": 1236,
+  "cached_prompt_tokens": 33725,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 15,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 9,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "repro_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.40s\n"
+  },
+  "success": true
+}

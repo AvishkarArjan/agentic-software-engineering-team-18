@@ -1,0 +1,1 @@
+Fixed default pipeline issue in src/lumen/core/pipeline.py by changing the configuration key from 'pipeline.default_stage' to 'pipeline.default_stages'. All tests passed after the change.

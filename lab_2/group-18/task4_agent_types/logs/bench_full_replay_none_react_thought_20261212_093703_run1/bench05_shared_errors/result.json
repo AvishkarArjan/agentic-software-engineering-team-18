@@ -1,0 +1,24 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 97.24,
+  "peak_context_tokens": 18089,
+  "prompt_tokens": 270461,
+  "completion_tokens": 2152,
+  "cached_prompt_tokens": 251392,
+  "calls": 30,
+  "cache_hits": 0,
+  "tool_calls": 30,
+  "tool_errors": 6,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "-paderborn/sem-3/courses/agentic_soft_engg/agentic-software-engineering-team-18/lab_2/group-18/task4_agent_types/logs/bench_full_replay_none_react_thought_20261212_093703_run1/workspace_bench05_shared_errors/src/lumen/core/pipeline.py\", line 16\nE       def __init__(self, stages: list | None = None, fail_fast: bool | None = None):\nE   IndentationError: unexpected indent\n=========================== short test summary info ============================\nERROR tests/hidden/test_bench05_shared_errors.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.29s\n"
+  },
+  "success": false
+}

@@ -1,0 +1,24 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `validate_all` so missing-field errors use the same zero-based record numbering as the existing strict empty-record errors. Project checks pass: 90 tests passed, 2 deselected, and lint reports 0 problems.",
+  "wall_clock_s": 20.94,
+  "peak_context_tokens": 5108,
+  "prompt_tokens": 34187,
+  "completion_tokens": 792,
+  "cached_prompt_tokens": 28399,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.40s\n"
+  },
+  "success": true
+}

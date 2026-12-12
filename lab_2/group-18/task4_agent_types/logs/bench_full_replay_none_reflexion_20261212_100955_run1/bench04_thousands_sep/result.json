@@ -1,0 +1,37 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents` in `src/lumen/util/money.py`: it now treats the last comma or period as the decimal separator, so `1.234,56 EUR` parses as 123456 cents rather than 123 cents. Added root-level `repro.py` to reproduce the issue.\n\nVerification passed: `python repro.py` and `./run_checks.sh` (90 passed; lint clean).",
+  "wall_clock_s": 22.07,
+  "peak_context_tokens": 5413,
+  "prompt_tokens": 39342,
+  "completion_tokens": 1516,
+  "cached_prompt_tokens": 33159,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "repro_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.45s\n"
+  },
+  "success": true
+}

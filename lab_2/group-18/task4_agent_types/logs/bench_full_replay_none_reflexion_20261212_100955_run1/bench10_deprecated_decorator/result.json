@@ -1,0 +1,53 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 30,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `src/lumen/util/deprecation.py`: the `@deprecated` wrapper now returns the wrapped function\u2019s result instead of discarding it and returning `None`, while retaining its warning behavior. Rewrote `repro.py` with assertions for `coerce`, `flatten_record`, and a transform that relies on `flatten_record`; it failed before the fix and passes now. Verification passed: `python repro.py` (exit 0) and `./run_checks.sh` (90 passed, 2 deselected; lint: 0 problems).",
+  "wall_clock_s": 79.95,
+  "peak_context_tokens": 6930,
+  "prompt_tokens": 124310,
+  "completion_tokens": 6886,
+  "cached_prompt_tokens": 104260,
+  "calls": 32,
+  "cache_hits": 0,
+  "tool_calls": 37,
+  "tool_errors": 1,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "checks_exit_code": 0,
+        "repro_exit_code": 0,
+        "grounded_ok": false
+      },
+      {
+        "attempt": 2,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "checks_exit_code": 0,
+        "repro_exit_code": 0,
+        "grounded_ok": false
+      },
+      {
+        "attempt": 3,
+        "steps": 10,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "repro_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.40s\n"
+  },
+  "success": true
+}

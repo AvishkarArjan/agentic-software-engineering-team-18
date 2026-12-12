@@ -1,0 +1,45 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 19,
+  "stop_reason": "submitted",
+  "submitted": "Updated `src/lumen/util/text.py` so `to_str` returns an empty string only for `None`, while preserving stringification of other values such as `0` and `False`. Updated `repro.py` to cover explicit and missing None fields along with those falsey values.\n\nVerification passed: `python repro.py` and `./run_checks.sh` (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 52.46,
+  "peak_context_tokens": 6344,
+  "prompt_tokens": 77766,
+  "completion_tokens": 3828,
+  "cached_prompt_tokens": 64955,
+  "calls": 20,
+  "cache_hits": 0,
+  "tool_calls": 29,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "checks_exit_code": 0,
+        "repro_exit_code": 0,
+        "grounded_ok": false
+      },
+      {
+        "attempt": 2,
+        "steps": 9,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "repro_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.36s\n"
+  },
+  "success": true
+}

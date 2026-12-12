@@ -1,0 +1,1 @@
+The issue with the CsvSource class related to the delimiter parameter was fixed by changing the assignment in the constructor to ensure the provided delimiter takes precedence over the one from the configuration. I created a script (repro.py) to demonstrate both the original issue and the fixed behavior, and it works correctly now. All checks passed after the change was made.

@@ -1,0 +1,24 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "The delimiter argument in CsvSource now properly overrides the default one from project.toml if provided. All checks passed after the modification.",
+  "wall_clock_s": 9.11,
+  "peak_context_tokens": 3631,
+  "prompt_tokens": 12133,
+  "completion_tokens": 239,
+  "cached_prompt_tokens": 7936,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.41s\n"
+  },
+  "success": true
+}

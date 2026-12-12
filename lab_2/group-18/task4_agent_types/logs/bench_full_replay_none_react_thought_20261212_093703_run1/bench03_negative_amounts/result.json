@@ -1,0 +1,24 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 11,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the handling of negative amounts (refunds) in the transforms for amounts by setting the default value to 0 instead of maximum/minimum values, ensuring proper calculations and reporting of refunds.",
+  "wall_clock_s": 21.01,
+  "peak_context_tokens": 7149,
+  "prompt_tokens": 39104,
+  "completion_tokens": 1128,
+  "cached_prompt_tokens": 27136,
+  "calls": 11,
+  "cache_hits": 0,
+  "tool_calls": 17,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": " + to_cents(\"-12,50\") == 0\nE       AssertionError: assert (1250 + -1150) == 0\nE        +  where 1250 = to_cents('12,50')\nE        +  and   -1150 = to_cents('-12,50')\n\ntests/hidden/test_bench03_negative_amounts.py:17: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_parsed\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_formatted\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_refund_cancels_payment\n3 failed, 1 passed in 0.09s\n"
+  },
+  "success": false
+}

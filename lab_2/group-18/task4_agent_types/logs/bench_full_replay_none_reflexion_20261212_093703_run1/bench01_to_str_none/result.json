@@ -1,0 +1,37 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the `to_str` function in `src/lumen/util/text.py` to return '' for None instead of 'None'.",
+  "wall_clock_s": 16.4,
+  "peak_context_tokens": 3163,
+  "prompt_tokens": 17294,
+  "completion_tokens": 657,
+  "cached_prompt_tokens": 13568,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 8,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "repro_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.46s\n"
+  },
+  "success": true
+}

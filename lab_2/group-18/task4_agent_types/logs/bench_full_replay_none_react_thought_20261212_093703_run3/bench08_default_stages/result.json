@@ -1,0 +1,24 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 15,
+  "stop_reason": "submitted",
+  "submitted": "The default_pipeline processing issue was fixed by adding error handling in the Pipeline class constructor for stage retrieval, which ensures that if a stage is not registered, the error is raised properly. All tests were executed successfully after the modification.",
+  "wall_clock_s": 32.11,
+  "peak_context_tokens": 7908,
+  "prompt_tokens": 62889,
+  "completion_tokens": 1971,
+  "cached_prompt_tokens": 55040,
+  "calls": 15,
+  "cache_hits": 0,
+  "tool_calls": 17,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.40s\n"
+  },
+  "success": true
+}

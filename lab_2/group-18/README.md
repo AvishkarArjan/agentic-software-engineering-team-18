@@ -276,15 +276,18 @@ Three configurations on the same tool layer, with the same step and token budget
 bash -ic 'task4_agent_types/run_all.sh'
 ```
 
-It runs the whole measurement and builds the table. 90 task-runs in 6 parallel processes,
-cache off, logs under `task4_agent_types/logs/`, raw rows under `task4_agent_types/results/raw/`:
+It runs the whole measurement and builds the table. **150 task-runs** (4o-mini × 3 runs = 90,
+luna × 2 runs = 60) in 6 parallel processes, cache off, logs under `task4_agent_types/logs/`,
+raw rows under `task4_agent_types/results/raw/`:
 
 | model | runs per loop | why |
 |---|---|---|
 | `openai.gpt-4o-mini` | **3** | the main comparison — the weak model is where the loops have failures to differ on; 3 runs give a per-run spread to compare the differences against |
 | `openai.gpt-6-luna` | **2** | the ceiling — luna solves almost every bench task, so the loops only differ on 4o-mini |
 
-Wall clock ≈ 1–1.5 h, cost ≈ $0.60. Single configurations can be run by hand, e.g.
+Wall clock ≈ 1 h (wave 1 ≈ 33 min, wave 2 ≈ 28 min — `reflexion` sets the pace at ~60–85 s/task
+against 12–15 s/task for the committing loops), cost ≈ $0.50. Single configurations can be run
+by hand, e.g.
 
 ```bash
 .venv/bin/python -m mini_agent.runner bench --loop reflexion --model openai.gpt-4o-mini --runs 3 \

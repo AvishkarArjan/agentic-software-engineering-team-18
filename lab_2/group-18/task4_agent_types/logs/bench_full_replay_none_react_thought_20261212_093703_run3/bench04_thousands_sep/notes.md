@@ -1,0 +1,1 @@
+The function 'to_cents' in 'src/lumen/util/money.py' is responsible for parsing monetary values into cents. A potential issue lies in line 13, where it replaces commas and periods, and in line 19, where amounts are calculated. This mechanism could be inadequate for large amounts correctly represented with thousands separators (like '1.234,56'), leading to incorrect conversions.

@@ -1,0 +1,24 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": "Fixed default pipeline issue in src/lumen/core/pipeline.py by changing the configuration key from 'pipeline.default_stage' to 'pipeline.default_stages'. All tests passed after the change.",
+  "wall_clock_s": 15.79,
+  "peak_context_tokens": 5438,
+  "prompt_tokens": 35919,
+  "completion_tokens": 393,
+  "cached_prompt_tokens": 29312,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 2,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.41s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,1 @@
+Created a repro.py script to showcase the refund handling issue. The script demonstrates that refunds (negative amounts) are processed incorrectly, as evidenced by an AssertionError due to refund being turned into 0 instead of -50. Next, I will proceed to modify the clip_min_amount and clip_max_amount functions to appropriately handle negative values without clipping refunds.

@@ -1,0 +1,24 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `parse_loose` so dotted German dates are constructed as `date(year, month, day)` instead of swapping the day and month. Project checks pass: 90 tests passed, 2 deselected, and lint reported 0 problems.",
+  "wall_clock_s": 9.86,
+  "peak_context_tokens": 3411,
+  "prompt_tokens": 14378,
+  "completion_tokens": 398,
+  "cached_prompt_tokens": 10416,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.41s\n"
+  },
+  "success": true
+}

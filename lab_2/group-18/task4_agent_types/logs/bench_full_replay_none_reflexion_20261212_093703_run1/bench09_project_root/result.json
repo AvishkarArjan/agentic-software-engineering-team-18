@@ -1,0 +1,37 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the config loading issue by changing the config file check from 'pyproject.toml' to 'project.toml'. Added a repro script to ensure future validation and confirm the fix.",
+  "wall_clock_s": 19.52,
+  "peak_context_tokens": 3853,
+  "prompt_tokens": 26841,
+  "completion_tokens": 794,
+  "cached_prompt_tokens": 23424,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 1,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "repro_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.41s\n"
+  },
+  "success": true
+}

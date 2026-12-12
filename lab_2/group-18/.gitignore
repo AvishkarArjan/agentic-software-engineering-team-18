@@ -13,3 +13,8 @@ __pycache__/
 /runs/
 /results/
 /logs/
+
+# ...but each run directory also holds a full copy of the lumen workspace, which the runner
+# recreates from environment/lumen on demand: 150 copies = 89 MB of the 127 MB, none of it
+# evidence. The evidence (llm.jsonl, result.json, notes.md) stays committed.
+task4_agent_types/logs/**/workspace_*/

@@ -1,0 +1,24 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": "Updated `src/lumen/util/money.py` so `to_cents` applies a leading sign to the entire amount, including fractional cents, and `format_cents` displays negative amounts using their absolute value with an explicit minus sign. `./run_checks.sh` passed: 90 tests passed, 2 deselected, and lint reported 0 problems.",
+  "wall_clock_s": 30.69,
+  "peak_context_tokens": 5817,
+  "prompt_tokens": 44503,
+  "completion_tokens": 2929,
+  "cached_prompt_tokens": 38002,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 2,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.41s\n"
+  },
+  "success": true
+}

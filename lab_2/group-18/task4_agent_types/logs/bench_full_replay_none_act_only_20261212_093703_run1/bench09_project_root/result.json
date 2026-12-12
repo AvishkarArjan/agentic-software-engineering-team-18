@@ -1,0 +1,24 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 23,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the handling of 'project.toml' in src/lumen/core/config.py and resolved issues with the imports. All tests now pass.",
+  "wall_clock_s": 40.6,
+  "peak_context_tokens": 9907,
+  "prompt_tokens": 99219,
+  "completion_tokens": 2035,
+  "cached_prompt_tokens": 82176,
+  "calls": 23,
+  "cache_hits": 0,
+  "tool_calls": 23,
+  "tool_errors": 5,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.40s\n"
+  },
+  "success": true
+}

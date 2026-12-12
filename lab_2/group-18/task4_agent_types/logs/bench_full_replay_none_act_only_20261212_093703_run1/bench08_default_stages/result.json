@@ -1,0 +1,24 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 14,
+  "stop_reason": "submitted",
+  "submitted": "The cause of the issue was that the pipeline was using the wrong configuration key to retrieve the default stages. Changed the key from \"pipeline.default_stage\" to \"lumen.pipeline.default_stages\" in the Pipeline class.",
+  "wall_clock_s": 19.9,
+  "peak_context_tokens": 4460,
+  "prompt_tokens": 40768,
+  "completion_tokens": 427,
+  "cached_prompt_tokens": 34944,
+  "calls": 14,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "st_default_stages_are_used():\n        pipeline = Pipeline()\n>       assert [stage.registry_name for stage in pipeline.stages] == [\"scale_value\", \"clip_min_score\"]\nE       AssertionError: assert [] == ['scale_value...ip_min_score']\nE         \nE         Right contains 2 more items, first extra item: 'scale_value'\nE         Use -v to get more diff\n\ntests/hidden/test_bench08_default_stages.py:7: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench08_default_stages.py::test_default_stages_are_used\n1 failed, 1 passed in 0.12s\n"
+  },
+  "success": false
+}

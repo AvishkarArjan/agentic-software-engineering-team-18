@@ -1,0 +1,37 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the date parsing issue in 'src/lumen/util/dates.py' by swapping day and month in 'parse_loose'. Verified with checks and repro.py that the issue no longer occurs.",
+  "wall_clock_s": 18.03,
+  "peak_context_tokens": 3511,
+  "prompt_tokens": 21589,
+  "completion_tokens": 784,
+  "cached_prompt_tokens": 18560,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 9,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "repro_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.41s\n"
+  },
+  "success": true
+}

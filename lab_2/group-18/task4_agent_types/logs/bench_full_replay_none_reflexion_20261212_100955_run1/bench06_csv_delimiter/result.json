@@ -1,0 +1,37 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Fixed CsvSource delimiter handling: an explicit delimiter is now honored, and the project-configured delimiter is used only when `delimiter` is `None`. Added `repro.py` to reproduce the issue.\n\nVerification passed: `python repro.py` and `./run_checks.sh` (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 19.1,
+  "peak_context_tokens": 5426,
+  "prompt_tokens": 35979,
+  "completion_tokens": 1267,
+  "cached_prompt_tokens": 29820,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 9,
+        "stop_reason": "submitted",
+        "checks_exit_code": 0,
+        "repro_exit_code": 0,
+        "grounded_ok": true
+      }
+    ],
+    "require_thought": true,
+    "per_attempt_steps": 10
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.46s\n"
+  },
+  "success": true
+}
