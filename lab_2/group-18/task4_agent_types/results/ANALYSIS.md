@@ -114,25 +114,30 @@ honest statement is *no detectable difference in success, a clear difference in 
 
 ## Reflexion: self-correction or budget exhaustion?
 
-The sheet's question, answered from `policy_stats.attempts`:
+The sheet's question, answered from `policy_stats.attempts` with the **grader's** verdict
+(`row.success` = hidden tests), which is what "solved" means:
 
 | | 4o-mini (30 task-runs) | luna (20) |
 |---|---|---|
-| solved only on attempt 2 or 3 | **1** | **6** |
-| …of which attempt 1 stopped at `max_steps` | **1** (all of them) | **6** (all of them) |
-| …attempt 1 submitted but the checks failed, retry fixed it | **0** | **0** |
+| solved only on attempt 2 or 3 | **8** | **11** |
+| …of which attempt 1 stopped at `max_steps` | **7** | **11** |
+| …attempt 1 handed in a fix that failed the hidden tests | **1** | **0** |
 | task-runs where an attempt had no `repro.py` | **11** | **0** |
+| our evaluator never endorsed the final code, hidden test passed | 7 | 5 |
 | final attempt ended at `max_steps` | 24 | 5 |
 
-**Every late success on both models was the first attempt running out of its 10-step slice —
-not self-correction.** Zero task-runs across all 50 were "attempt 1 submitted, checks failed, a
-retry fixed it." On 4o-mini, 24 of 30 final attempts ended at `max_steps`: 10 steps is not
-enough to read the issue, write a repro, find the cause, edit, verify and submit, so the loop
-spends its whole budget re-starting rather than correcting.
+**18 of the 19 late successes were the first attempt running out of its 10-step slice — not
+self-correction.** Exactly **one** task-run out of all 50 was "attempt 1 handed in a fix, it
+failed, a retry fixed it", and it is on the weak model. On 4o-mini, 24 of 30 final attempts
+ended at `max_steps`: 10 steps is not enough to read the issue, write a repro, find the cause,
+edit, verify and submit, so the loop spends its whole budget re-starting rather than correcting.
 
-The evaluator is also stricter than the grader: on 4o-mini `reflexion`'s own checks endorsed
-only 5 first attempts while the hidden test passed 13 times — in 7 cases the agent's verification
-never went green even though the final workspace was correct.
+The evaluator is also stricter than the grader, and that is counted rather than hidden: on
+4o-mini `reflexion`'s own checks endorsed only 6 of the 13 runs the hidden test passed (5 of
+them on the first attempt, 1 on the third) — in 7 cases the agent's verification never went
+green even though the final workspace was correct; on luna the same happens in 5 of 20. Those
+runs are a success for the grader and a failure for our own signal, which is the price of
+demanding a `repro.py` on tasks where the project's own checks pass either way.
 
 ## Selection, one sentence each
 

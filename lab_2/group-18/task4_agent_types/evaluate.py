@@ -29,7 +29,7 @@ COLUMNS = ["model", "loop", "runs", "n", "success_rate", "success_rate_sd", "mea
            "mean_wall_s", "cost_usd_total", "cost_per_task", "cost_per_success",
            "success_rate_failing_test", "success_rate_issue_only", "success_rate_misleading",
            "refl_solved_attempt2plus", "refl_attempt1_max_steps", "refl_attempt1_submitted_failed",
-           "refl_repro_missing"]
+           "refl_repro_missing", "refl_never_green"]
 
 
 def row_cost(row: dict) -> float:
@@ -57,21 +57,26 @@ def aggregate(group: list[dict], runs: int) -> dict:
         per_run[row.get("run", 1)].append(bool(row.get("success")))
     run_rates = [sum(v) / len(v) for v in per_run.values() if v]
 
-    solved_late = budget_exhausted = rework = repro_missing = 0
+    # Attempt-level counts use the GRADER's verdict (row["success"] = hidden tests), which is
+    # what the sheet means by "solved only on attempt 2 or 3". Our own evaluator can disagree
+    # with it, so that disagreement is counted separately instead of being hidden.
+    solved_late = budget_exhausted = rework = repro_missing = never_green = 0
     for row in group:
         attempts = (row.get("policy_stats") or {}).get("attempts") or []
         if not attempts:
             continue
         if any(a.get("repro_exit_code") is None for a in attempts):
             repro_missing += 1
-        first_ok = next((a for a in attempts if a.get("grounded_ok")), None)
-        if first_ok and first_ok["attempt"] >= 2:
-            solved_late += 1
-            first = attempts[0]
-            if first.get("stop_reason") == "max_steps":      # attempt 1 simply ran out of budget
-                budget_exhausted += 1
-            elif first.get("stop_reason") == "submitted":    # attempt 1 submitted, checks failed
-                rework += 1
+        if not row.get("success") or len(attempts) < 2:
+            continue
+        solved_late += 1                            # solved only on attempt 2 or 3
+        first = attempts[0]
+        if first.get("stop_reason") == "max_steps":     # attempt 1 ran out of budget
+            budget_exhausted += 1
+        elif first.get("stop_reason") == "submitted":   # attempt 1 handed in a fix that failed
+            rework += 1
+        if not any(a.get("grounded_ok") for a in attempts):
+            never_green += 1                        # our evaluator never endorsed the final code
 
     cost = sum(row_cost(r) for r in group)
     return {
@@ -95,6 +100,7 @@ def aggregate(group: list[dict], runs: int) -> dict:
         "refl_attempt1_max_steps": budget_exhausted,
         "refl_attempt1_submitted_failed": rework,
         "refl_repro_missing": repro_missing,
+        "refl_never_green": never_green,
     }
 
 
